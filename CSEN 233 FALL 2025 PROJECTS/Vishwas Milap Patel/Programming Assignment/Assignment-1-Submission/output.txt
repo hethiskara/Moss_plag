@@ -1,0 +1,69 @@
+==========================================
+SERVER OUTPUT
+==========================================
+
+Server running on port 8080...
+Received packet 1 (expected: 1)
+Packet 1 is correct. Sending ACK
+Received packet 2 (expected: 2)
+Packet 2 is correct. Sending ACK
+Received packet 3 (expected: 3)
+Packet 3 is correct. Sending ACK
+Received packet 4 (expected: 4)
+Packet 4 is correct. Sending ACK
+Received packet 5 (expected: 5)
+Packet 5 is correct. Sending ACK
+Received packet 6 (expected: 6)
+Packet 6 is correct. Sending ACK
+Received packet 99 (expected: 7)
+ERROR: Packet 99 is out of sequence. Expected packet 7. Sending REJECT (0XFFF4)
+Received packet 7 (expected: 7)
+ERROR: Length mismatch for packet 7. Length field: 5, Actual payload length: 7. Sending REJECT (0XFFF5)
+Received packet 7 (expected: 7)
+ERROR: Missing end of packet identifier for packet 7. End ID: 0XFF00 (expected 0XFFFF). Sending REJECT (0XFFF6)
+Received packet 6 (expected: 7)
+ERROR: Packet 6 is a duplicate. Expected packet 7. Sending REJECT (0XFFF7)
+
+==========================================
+CLIENT OUTPUT
+==========================================
+
+=== Sending first batch of 5 packets (all correct) ===
+ACK received for packet 1
+ACK received for packet 2
+ACK received for packet 3
+ACK received for packet 4
+ACK received for packet 5
+
+=== Sending second batch of 5 packets (1 correct, 4 with errors) ===
+ACK received for packet 6
+Sending packet with OUT OF SEQUENCE error (segment_no = 99, expected 7)
+REJECT: Out of sequence (0XFFF4) for packet 99
+Sending packet with LENGTH MISMATCH error (segment_no = 7, length field = 5, actual = 7)
+REJECT: Length mismatch (0XFFF5) for packet 7
+Sending packet with MISSING END OF PACKET error (segment_no = 7, end_id = 0XFF00)
+REJECT: End of packet missing (0XFFF6) for packet 7
+Sending packet with DUPLICATE error (segment_no = 6, expected 10)
+REJECT: Duplicate packet (0XFFF7) for packet 6
+
+==========================================
+SUMMARY
+==========================================
+
+First Batch (Packets 1-5):
+- All 5 packets sent successfully
+- All 5 packets ACKed by server
+- No errors detected
+
+Second Batch (Packets 6-10):
+- Packet 6: Correct packet, ACKed successfully
+- Packet 7 (seq=99): REJECT - Out of sequence (0XFFF4)
+- Packet 8 (seq=7, length=5): REJECT - Length mismatch (0XFFF5)
+- Packet 9 (seq=7, end_id=0xFF00): REJECT - Missing end of packet (0XFFF6)
+- Packet 10 (seq=6): REJECT - Duplicate packet (0XFFF7)
+
+All four error cases successfully detected and handled:
+1. REJECT out of sequence (0XFFF4) ✓
+2. REJECT length mismatch (0XFFF5) ✓
+3. REJECT end of packet missing (0XFFF6) ✓
+4. REJECT duplicate packet (0XFFF7) ✓

@@ -1,0 +1,29 @@
+# C Compiled Files
+*.o
+*.obj
+*.exe
+server
+client
+*.out
+*.so
+*.a
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output files
+server_output.txt
+client_output.txt
+*.log
+
+# Temporary files
+*.tmp
+*.temp

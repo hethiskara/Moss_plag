@@ -1,0 +1,220 @@
+<HTML>
+<HEAD>
+<TITLE>Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/UDPserver_1.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/UDPserver_1.c<p><PRE>
+// Ragha Yalamarty
+// SCU ID: 07700012596
+
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;arpa/inet.h&gt;
+#include &lt;unistd.h&gt;
+#include "packet.h"
+
+#define SERVER_PORT 12345
+#define BUFFER_SIZE sizeof(DataPkt)
+
+// ======================================================================
+// Function: Packet_Processing
+// Purpose: Validate an incoming DataPkt and respond with ACK or REJECT
+// ======================================================================
+void Packet_Processing(DataPkt *pkt,
+                       struct sockaddr_in *clientAddr,
+                       socklen_t addr_len,
+                       int serverSock,
+                       int *expected_segment)
+{
+    // Validate the start-of-packet identifier
+    if (pkt-&gt;starting_id != STARTING_OF_PKT_ID)
+    {
+        printf("Corrupted packet received — invalid start ID (0x%X). Ignoring...\n\n",
+               pkt-&gt;starting_id);
+        return;
+    }
+
+    printf("Received packet from Client %d, Segment %d: \"%.*s\"\n",
+           pkt-&gt;id_of_client,
+           pkt-&gt;no_of_segment,
+           pkt-&gt;length_of_payload,
+           pkt-&gt;payload);
+
+    RejectPkt rejPkt;
+    int shouldReject = 0;
+    const char *reasonMsg = "";
+
+    // ------------------------------------------------------------------
+    // Duplicate packet check
+    // ------------------------------------------------------------------
+    if (pkt-&gt;no_of_segment &lt; *expected_segment)
+    {
+        printf("Error: Duplicate segment detected (got %d, expected %d)\n",
+               pkt-&gt;no_of_segment, *expected_segment);
+
+        Make_RejectPkt(pkt-&gt;id_of_client, &rejPkt,
+                       REJECTING_DUPLICATE, pkt-&gt;no_of_segment);
+
+        shouldReject = 1;
+        reasonMsg = "DUPLICATE";
+    }
+    // ------------------------------------------------------------------
+    // Out-of-sequence check
+    // ------------------------------------------------------------------
+    else if (pkt-&gt;no_of_segment &gt; *expected_segment)
+    {
+        printf("Error: Segment out of order (got %d, expected %d)\n",
+               pkt-&gt;no_of_segment, *expected_segment);
+
+        Make_RejectPkt(pkt-&gt;id_of_client, &rejPkt,
+                       REJECTING_OUT_OF_SEQUENCE, pkt-&gt;no_of_segment);
+
+        shouldReject = 1;
+        reasonMsg = "OUT_OF_SEQUENCE";
+    }
+    // ------------------------------------------------------------------
+    // Check payload length validity
+    // ------------------------------------------------------------------
+    else if (pkt-&gt;length_of_payload != strlen(pkt-&gt;payload))
+    {
+        printf("Error: Payload length mismatch for segment %d "
+               "(claimed=%d, actual=%zu)\n",
+               pkt-&gt;no_of_segment,
+               pkt-&gt;length_of_payload,
+               strlen(pkt-&gt;payload));
+
+        Make_RejectPkt(pkt-&gt;id_of_client, &rejPkt,
+                       REJECTING_LENGTH_MISMATCHED, pkt-&gt;no_of_segment);
+
+        shouldReject = 1;
+        reasonMsg = "LENGTH_MISMATCH";
+    }
+    // ------------------------------------------------------------------
+    // Ending ID validation
+    // ------------------------------------------------------------------
+    else if (pkt-&gt;ending_id != ENDING_OF_PKT_ID)
+    {
+        printf("Error: Incorrect end ID for segment %d "
+               "(received=0x%X, expected=0x%X)\n",
+               pkt-&gt;no_of_segment,
+               pkt-&gt;ending_id,
+               ENDING_OF_PKT_ID);
+
+        Make_RejectPkt(pkt-&gt;id_of_client, &rejPkt,
+                       REJECTING_END_MISSING, pkt-&gt;no_of_segment);
+
+        shouldReject = 1;
+        reasonMsg = "END_ID_INVALID";
+    }
+
+    // ==================================================================
+    // Send REJECT packet if needed
+    // ==================================================================
+    if (shouldReject)
+    {
+        unsigned char rejBuffer[sizeof(RejectPkt)];
+        memcpy(rejBuffer, &rejPkt, sizeof(RejectPkt));
+
+        ssize_t sent = sendto(serverSock, rejBuffer, sizeof(RejectPkt), 0,
+                              (struct sockaddr *)clientAddr, addr_len);
+
+        if (sent &lt; 0)
+        {
+            perror("Failed to send REJECT");
+            return;
+        }
+
+        printf("Sent REJECT for segment %d (Reason: %s, Code: 0x%X)\n\n",
+               pkt-&gt;no_of_segment, reasonMsg, rejPkt.rejected_sub_code);
+        return;
+    }
+
+    // ==================================================================
+    // If valid → send ACK packet
+    // ==================================================================
+    printf("Segment %d is valid. Sending ACK...\n",
+           pkt-&gt;no_of_segment);
+
+    AckPkt ack;
+    Make_AckPkt(pkt-&gt;id_of_client, &ack, pkt-&gt;no_of_segment);
+
+    unsigned char ackBuf[sizeof(AckPkt)];
+    memcpy(ackBuf, &ack, sizeof(AckPkt));
+
+    ssize_t sent = sendto(serverSock, ackBuf, sizeof(AckPkt), 0,
+                          (struct sockaddr *)clientAddr, addr_len);
+
+    if (sent &lt; 0)
+    {
+        perror("Failed to send ACK");
+        return;
+    }
+
+    printf("ACK sent for segment %d\n\n", pkt-&gt;no_of_segment);
+
+    (*expected_segment)++; // Only update on success
+}
+
+// ======================================================================
+// Server Main Function
+// ======================================================================
+int main()
+{
+    int serverSock;
+    struct sockaddr_in serverAddr, clientAddr;
+    socklen_t clientLen = sizeof(clientAddr);
+    DataPkt incomingPkt;
+    int expected_segment = 0;
+
+    // Create UDP socket
+    serverSock = socket(AF_INET, SOCK_DGRAM, 0);
+    if (serverSock &lt; 0)
+    {
+        perror("Socket creation failed");
+        exit(EXIT_FAILURE);
+    }
+
+    // Server address setup
+    serverAddr.sin_family = AF_INET;
+    serverAddr.sin_addr.s_addr = INADDR_ANY;
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match82-1.html#0" TARGET="1"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_12.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    serverAddr.sin_port = htons(SERVER_PORT);
+
+    // Bind socket to address
+    if (bind(serverSock, (struct sockaddr *)&serverAddr, sizeof(serverAddr)) &lt; 0)
+    {
+        perror("Bind failed");
+        close(serverSock);
+        exit(EXIT_FAILURE);
+    }
+
+    printf("***** Server running on port %d *****\n", SERVER_PORT);
+    printf("***** Waiting for packets from clients... *****\n\n");
+
+    // Main server loop
+    while (1)
+    {
+        ssize_t received = recvfrom(serverSock, &incomingPkt, sizeof(DataPkt), 0,
+                                    (struct sockaddr *)&clientAddr, &clientLen);
+        if (received &lt; 0)
+        {
+            perror("Receive failed");
+            continue;
+</FONT>        }
+
+        printf("===== Packet Received (Size: %zd bytes) =====\n", received);
+
+        Packet_Processing(&incomingPkt, &clientAddr, clientLen,
+                          serverSock, &expected_segment);
+    }
+
+    close(serverSock);
+    return 0;
+}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

@@ -1,0 +1,83 @@
+════════════════════════════════════════════════════
+  Access Permission Verification Server
+════════════════════════════════════════════════════
+
+Loading verification database from Verification_Database.txt...
+  Loaded: 408-554-6805, Tech=4G, Paid=1
+  Loaded: 408-666-8821, Tech=3G, Paid=0
+  Loaded: 408-680-8821, Tech=2G, Paid=1
+  Loaded: 408-123-4567, Tech=5G, Paid=1
+  Loaded: 408-999-8888, Tech=4G, Paid=0
+  Loaded: 408-111-2222, Tech=3G, Paid=1
+  Loaded: 408-777-5555, Tech=5G, Paid=0
+Successfully loaded 7 subscriber records.
+
+Server started on port 12346
+Waiting for access permission requests...
+
+────────────────────────────────────────────────────
+Received Access Permission Request:
+  Client ID:       1
+  Segment No:      1
+  Subscriber:      408-554-6805
+  Technology:      4G (04)
+  Status:          ACCESS OK ✓
+  Result:          Access granted to network
+  Response:        Access OK (0xFFFB)
+────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────
+Received Access Permission Request:
+  Client ID:       1
+  Segment No:      2
+  Subscriber:      408-666-8821
+  Technology:      3G (03)
+  Status:          NOT PAID ✗
+  Reason:          Subscriber has not paid
+  Response:        Not Paid (0xFFF9)
+────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────
+Received Access Permission Request:
+  Client ID:       1
+  Segment No:      3
+  Subscriber:      408-000-0000
+  Technology:      4G (04)
+  Status:          NOT EXIST ✗
+  Reason:          Subscriber number not in database
+  Response:        Not Exist (0xFFFA)
+────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────
+Received Access Permission Request:
+  Client ID:       1
+  Segment No:      4
+  Subscriber:      408-554-6805
+  Technology:      5G (05)
+  Status:          NOT EXIST ✗
+  Reason:          Technology mismatch (DB has 4G)
+  Response:        Not Exist (0xFFFA)
+────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────
+Received Access Permission Request:
+  Client ID:       1
+  Segment No:      5
+  Subscriber:      408-680-8821
+  Technology:      2G (02)
+  Status:          ACCESS OK ✓
+  Result:          Access granted to network
+  Response:        Access OK (0xFFFB)
+────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────
+Received Access Permission Request:
+  Client ID:       1
+  Segment No:      6
+  Subscriber:      408-123-4567
+  Technology:      5G (05)
+  Status:          ACCESS OK ✓
+  Result:          Access granted to network
+  Response:        Access OK (0xFFFB)
+────────────────────────────────────────────────────
+

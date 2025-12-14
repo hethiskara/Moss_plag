@@ -1,0 +1,13 @@
+# Verification Database
+# Format: Subscriber_Number Technology Paid_Status
+# Technology: 02(2G) 03(3G) 04(4G) 05(5G)
+# Paid: 0(not paid) 1(paid)
+
+408-554-6805 04 1
+408-666-8821 03 0
+408-680-8821 02 1
+408-123-4567 05 1
+408-999-8888 04 0
+408-111-2222 03 1
+408-777-5555 05 0
+

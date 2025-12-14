@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MOSS Plagiarism Report - Complete Offline Version</title>
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    margin: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+h1 {
+    color: #2c3e50;
+    border-bottom: 4px solid #667eea;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+pre {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #667eea;
+}
+.info {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border-left: 5px solid #28a745;
+}
+.info strong {
+    color: #155724;
+    font-size: 18px;
+}
+.offline-badge {
+    display: inline-block;
+    background: #28a745;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+.stat-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+    transition: transform 0.3s;
+}
+.stat-box:hover {
+    transform: translateY(-5px);
+}
+.stat-number {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+.stat-label {
+    font-size: 14px;
+    opacity: 0.95;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+.student-row {
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.student-row:hover {
+    background-color: #e8eaf6 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.student-row.odd {
+    background-color: #ffffff;
+}
+.student-row.even {
+    background-color: #f8f9fa;
+}
+.detail-row {
+    background-color: #f0f4f8 !important;
+    font-size: 14px;
+    border-left: 4px solid #667eea;
+}
+.detail-row:hover {
+    background-color: #e3f2fd !important;
+}
+.high-risk {
+    border-left: 5px solid #e74c3c;
+}
+.medium-risk {
+    border-left: 5px solid #f39c12;
+}
+.low-risk {
+    border-left: 5px solid #27ae60;
+}
+a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+.toggle-icon {
+    display: inline-block;
+    width: 20px;
+    transition: transform 0.3s;
+    font-size: 12px;
+}
+.toggle-icon.open {
+    transform: rotate(90deg);
+}
+.footer {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #e0e0e0;
+    color: #7f8c8d;
+    font-size: 14px;
+    text-align: center;
+}
+.legend {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.legend-color {
+    width: 30px;
+    height: 20px;
+    border-radius: 4px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>MOSS Plagiarism Report <span class="offline-badge">✓ COMPLETE OFFLINE</span></h1>
+
+<div class="info">
+<strong>✅ Complete Offline Report - Works Forever!</strong><br>
+• All comparison pages & frames saved locally - no internet required<br>
+• Click on any student row to expand and see detailed plagiarism cases<br>
+• Click blue links to see side-by-side code comparisons<br>
+• Same-student comparisons excluded<br>
+• Results sorted alphabetically by student name
+</div>
+
+<div class="stats">
+<div class="stat-box">
+<div class="stat-number">18</div>
+<div class="stat-label">Students Analyzed</div>
+</div>
+<div class="stat-box">
+<div class="stat-number">63</div>
+<div class="stat-label">Unique Pairs</div>
+</div>
+<div class="stat-box">
+<div class="stat-number">5</div>
+<div class="stat-label">High Risk Cases</div>
+</div>
+</div>
+
+<div class="legend">
+<div class="legend-item">
+<div class="legend-color" style="background:#e74c3c;"></div>
+<span>🔴 High Risk (≥70%)</span>
+</div>
+<div class="legend-item">
+<div class="legend-color" style="background:#f39c12;"></div>
+<span>🟡 Medium Risk (40-69%)</span>
+</div>
+<div class="legend-item">
+<div class="legend-color" style="background:#27ae60;"></div>
+<span>🟢 Low Risk (<40%)</span>
+</div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th style="width: 60px;">▶</th>
+<th style="width: 25%;">Student Name</th>
+<th style="width: 12%; text-align:center;">Students Matched</th>
+<th style="width: 12%; text-align:center;">Total Cases</th>
+<th style="width: 15%; text-align:center;">Max Similarity</th>
+<th style="width: 15%; text-align:center;">Risk Level</th>
+</tr>
+</thead>
+<tbody>
+
+        <tr class="student-row odd medium-risk" onclick="toggleDetails(1)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-1">▶</span> 1</td>
+            <td><strong>Alexander Luo</strong></td>
+            <td style="text-align:center;">4</td>
+            <td style="text-align:center;">15</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">54%</td>
+            <td style="text-align:center;">🟡 Medium Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match010.html" target="_blank">Alexander_Luo/p1/helper.h (54%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">54%</td>
+                <td style="text-align:right;">57</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match013.html" target="_blank">Alexander_Luo/p1/helper.h (51%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">51%</td>
+                <td style="text-align:right;">37</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match003.html" target="_blank">Alexander_Luo/p1/helper.c (44%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">44%</td>
+                <td style="text-align:right;">34</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match004.html" target="_blank">Alexander_Luo/p1/helper.c (39%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">39%</td>
+                <td style="text-align:right;">31</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match065.html" target="_blank">Alexander_Luo/p1/helper.h (29%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">29%</td>
+                <td style="text-align:right;">35</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match086.html" target="_blank">Alexander_Luo/p1/helper.h (27%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">27%</td>
+                <td style="text-align:right;">26</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match042.html" target="_blank">Alexander_Luo/P2/helper.c (19%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">19%</td>
+                <td style="text-align:right;">15</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match048.html" target="_blank">Alexander_Luo/P2/helper.c (18%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">18%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match161.html" target="_blank">Alexander_Luo/p1/helper.h (18%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">18%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match077.html" target="_blank">Alexander_Luo/P2/helper.c (17%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">17%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match008.html" target="_blank">Alexander_Luo/p1/client.c (15%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">15%</td>
+                <td style="text-align:right;">42</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match076.html" target="_blank">Alexander_Luo/p1/helper.c (15%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">15%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match087.html" target="_blank">Alexander_Luo/P2/client.c (9%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match152.html" target="_blank">Alexander_Luo/P2/client.c (6%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-1" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match151.html" target="_blank">Alexander_Luo/p1/client.c (5%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+
+        <tr class="student-row even low-risk" onclick="toggleDetails(2)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-2">▶</span> 2</td>
+            <td><strong>Aman Nagarkar</strong></td>
+            <td style="text-align:center;">6</td>
+            <td style="text-align:center;">20</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">8%</td>
+            <td style="text-align:center;">🟢 Low Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match058.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/server-2.c (8%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match059.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/server-2.c (8%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match060.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/server.c (8%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match061.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/server.c (8%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match044.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/client-2.c (7%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match072.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/server-2.c (7%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match073.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/server-2.c (7%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match074.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/server.c (7%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match075.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/server.c (7%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match045.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/client.c (5%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match102.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/client-2.c (5%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match103.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/client-2.c (5%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match106.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/client-2.c (5%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match104.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/client.c (4%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match105.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/client.c (4%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match139.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/client-2.c (4%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match140.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-2/src/client-2.c (4%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match107.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/client.c (3%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">3%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 19</td>
+                <td><a href="comparisons/match141.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/client.c (3%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">3%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-2" style="display:none;">
+                <td style="padding-left: 40px;">└─ 20</td>
+                <td><a href="comparisons/match142.html" target="_blank">Aman_Nagarkar/CSEN-233/assignment-1/src/client.c (3%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">3%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+
+        <tr class="student-row odd high-risk" onclick="toggleDetails(3)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-3">▶</span> 3</td>
+            <td><strong>Diola Dsouza</strong></td>
+            <td style="text-align:center;">4</td>
+            <td style="text-align:center;">18</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">89%</td>
+            <td style="text-align:center;">🔴 High Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match101.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment1/protocol.h (89%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">89%</td>
+                <td style="text-align:right;">26</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match005.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment1/server.c (21%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">21%</td>
+                <td style="text-align:right;">29</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match009.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment1/server.c (18%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">18%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match020.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment1/server.c (12%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match022.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/client.c (11%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match030.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment1/server.c (11%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match028.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/server.c (10%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match029.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/server.c (10%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match041.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment1/server.c (10%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match031.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment1/client.c (9%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">25</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match088.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/server.c (7%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match089.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/server.c (7%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match115.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/client.c (6%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match116.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment1/client.c (5%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match177.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/server.c (4%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match178.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/server.c (4%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match179.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/server.c (4%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-3" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match180.html" target="_blank">Diola_Dsouza/CSEN233/Prog_Assignment2/server.c (4%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+
+        <tr class="student-row even high-risk" onclick="toggleDetails(4)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-4">▶</span> 4</td>
+            <td><strong>Jesudas Kuruvilla George</strong></td>
+            <td style="text-align:center;">11</td>
+            <td style="text-align:center;">20</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">92%</td>
+            <td style="text-align:center;">🔴 High Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match071.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/protocol_defs.h (92%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">92%</td>
+                <td style="text-align:right;">30</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match084.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/protocol_defs.h (87%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">87%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match085.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/protocol_defs.h (87%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">87%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match086.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/protocol_defs.h (87%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">87%</td>
+                <td style="text-align:right;">26</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match159.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/protocol_defs.h (61%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">61%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match007.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (20%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">20%</td>
+                <td style="text-align:right;">52</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match017.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (14%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">14%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match027.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (11%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">19</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match034.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (11%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match038.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/client.c (10%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match051.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (9%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match052.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (9%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match054.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (9%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match078.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (9%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match081.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/client.c (8%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">35</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match097.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (7%)</a></td>
+                <td>Vishwas Milap Patel</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match098.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/server.c (7%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match099.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/client.c (7%)</a></td>
+                <td>Vishwas Milap Patel</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 19</td>
+                <td><a href="comparisons/match100.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/client.c (7%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-4" style="display:none;">
+                <td style="padding-left: 40px;">└─ 20</td>
+                <td><a href="comparisons/match160.html" target="_blank">Jesudas_Kuruvilla_George/CN_Project/CN_Project_1/client.c (5%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+
+        <tr class="student-row odd high-risk" onclick="toggleDetails(5)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-5">▶</span> 5</td>
+            <td><strong>John Luke Giannini</strong></td>
+            <td style="text-align:center;">11</td>
+            <td style="text-align:center;">52</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">89%</td>
+            <td style="text-align:center;">🔴 High Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match096.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/protocol.h (89%)</a></td>
+                <td>Zixuan Zhai</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">89%</td>
+                <td style="text-align:right;">32</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match001.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (48%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">48%</td>
+                <td style="text-align:right;">60</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match006.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (19%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">19%</td>
+                <td style="text-align:right;">39</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match009.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (17%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">17%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match011.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (13%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">13%</td>
+                <td style="text-align:right;">38</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match017.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (13%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">13%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match012.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (12%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match014.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (12%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">35</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match022.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (11%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match018.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (10%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">30</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match020.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (10%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match031.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (10%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">25</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match037.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (10%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match036.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (9%)</a></td>
+                <td>Vishwas Milap Patel</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match041.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (9%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match047.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (9%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match050.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (9%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match046.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (8%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 19</td>
+                <td><a href="comparisons/match056.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (8%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 20</td>
+                <td><a href="comparisons/match080.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (8%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 21</td>
+                <td><a href="comparisons/match089.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (8%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 22</td>
+                <td><a href="comparisons/match057.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (7%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 23</td>
+                <td><a href="comparisons/match078.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (7%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 24</td>
+                <td><a href="comparisons/match079.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (7%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 25</td>
+                <td><a href="comparisons/match088.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (6%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 26</td>
+                <td><a href="comparisons/match124.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (6%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 27</td>
+                <td><a href="comparisons/match125.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (6%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 28</td>
+                <td><a href="comparisons/match126.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (6%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 29</td>
+                <td><a href="comparisons/match127.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (6%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 30</td>
+                <td><a href="comparisons/match115.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (5%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 31</td>
+                <td><a href="comparisons/match116.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (5%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 32</td>
+                <td><a href="comparisons/match122.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (5%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">14</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 33</td>
+                <td><a href="comparisons/match123.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (5%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">14</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 34</td>
+                <td><a href="comparisons/match128.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (5%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 35</td>
+                <td><a href="comparisons/match129.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (5%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 36</td>
+                <td><a href="comparisons/match135.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (5%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 37</td>
+                <td><a href="comparisons/match136.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (5%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 38</td>
+                <td><a href="comparisons/match139.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (5%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 39</td>
+                <td><a href="comparisons/match141.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (5%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 40</td>
+                <td><a href="comparisons/match171.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (5%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 41</td>
+                <td><a href="comparisons/match172.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (5%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 42</td>
+                <td><a href="comparisons/match173.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (5%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 43</td>
+                <td><a href="comparisons/match174.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/server.c (5%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 44</td>
+                <td><a href="comparisons/match180.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/client2.c (5%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 45</td>
+                <td><a href="comparisons/match137.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (4%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 46</td>
+                <td><a href="comparisons/match138.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (4%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 47</td>
+                <td><a href="comparisons/match140.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (4%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 48</td>
+                <td><a href="comparisons/match142.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (4%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 49</td>
+                <td><a href="comparisons/match169.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (4%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 50</td>
+                <td><a href="comparisons/match170.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_2/server2.c (4%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 51</td>
+                <td><a href="comparisons/match175.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (4%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-5" style="display:none;">
+                <td style="padding-left: 40px;">└─ 52</td>
+                <td><a href="comparisons/match176.html" target="_blank">John_Luke_Giannini/Computer_Networks/Part_1/client.c (4%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+
+        <tr class="student-row even medium-risk" onclick="toggleDetails(6)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-6">▶</span> 6</td>
+            <td><strong>Kaicheng Luo</strong></td>
+            <td style="text-align:center;">7</td>
+            <td style="text-align:center;">26</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">50%</td>
+            <td style="text-align:center;">🟡 Medium Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match113.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/protocol.h (50%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">50%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match114.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/protocol.h (50%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">50%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match149.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/protocol.h (45%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">45%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match150.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/protocol.h (45%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">45%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match016.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (25%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">25%</td>
+                <td style="text-align:right;">21</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match027.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (20%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">20%</td>
+                <td style="text-align:right;">19</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match033.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (20%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">20%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match064.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (16%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">16%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match024.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/client.c (14%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">14%</td>
+                <td style="text-align:right;">19</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match025.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/client.c (13%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">13%</td>
+                <td style="text-align:right;">19</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match131.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (11%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match132.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (11%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match133.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (11%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match134.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (11%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match158.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (10%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match168.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (10%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match170.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (10%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match174.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/server.c (10%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 19</td>
+                <td><a href="comparisons/match095.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/server.c (9%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 20</td>
+                <td><a href="comparisons/match108.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/client.c (8%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 21</td>
+                <td><a href="comparisons/match109.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment1/client.c (8%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 22</td>
+                <td><a href="comparisons/match111.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/server.c (8%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 23</td>
+                <td><a href="comparisons/match112.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/server.c (8%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 24</td>
+                <td><a href="comparisons/match157.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/server.c (6%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 25</td>
+                <td><a href="comparisons/match169.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/server.c (6%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-6" style="display:none;">
+                <td style="padding-left: 40px;">└─ 26</td>
+                <td><a href="comparisons/match173.html" target="_blank">Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/server.c (6%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+
+        <tr class="student-row odd low-risk" onclick="toggleDetails(7)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-7">▶</span> 7</td>
+            <td><strong>Kshama Girish Mannari</strong></td>
+            <td style="text-align:center;">7</td>
+            <td style="text-align:center;">13</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">11%</td>
+            <td style="text-align:center;">🟢 Low Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match040.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment2/packet.h (11%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">7</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match032.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment1/server.c (9%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">23</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match049.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment1/server.c (8%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match054.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment2/server.c (7%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match063.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment2/server.c (7%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match106.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment2/client.c (7%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match107.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment2/client.c (7%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match121.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment2/packet.h (7%)</a></td>
+                <td>Vishwas Milap Patel</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">4</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match110.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment1/server.c (6%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">8</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match070.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment1/client.c (4%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match166.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment2/server.c (4%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match167.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment2/server.c (4%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-7" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match148.html" target="_blank">Kshama_Girish_Mannari/Kshama_07700025664/assignment1/client.c (3%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">3%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+
+        <tr class="student-row even medium-risk" onclick="toggleDetails(8)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-8">▶</span> 8</td>
+            <td><strong>Larry Shi</strong></td>
+            <td style="text-align:center;">5</td>
+            <td style="text-align:center;">20</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">69%</td>
+            <td style="text-align:center;">🟡 Medium Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match003.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_1/protocol.c (69%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">69%</td>
+                <td style="text-align:right;">34</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match010.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_1/protocol.h (62%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">62%</td>
+                <td style="text-align:right;">57</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match004.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.c (42%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">42%</td>
+                <td style="text-align:right;">31</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match013.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.h (36%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">36%</td>
+                <td style="text-align:right;">37</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match062.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_1/protocol.h (33%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">33%</td>
+                <td style="text-align:right;">48</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match085.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_1/protocol.h (31%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">31%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match019.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.h (29%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">29%</td>
+                <td style="text-align:right;">40</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match156.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_1/protocol.h (21%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">21%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match042.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.c (19%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">19%</td>
+                <td style="text-align:right;">15</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match043.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.c (19%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">19%</td>
+                <td style="text-align:right;">15</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match053.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.c (18%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">18%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match083.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.h (18%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">18%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match084.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.h (18%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">18%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match008.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_1/client.c (14%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">14%</td>
+                <td style="text-align:right;">42</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match155.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.h (13%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">13%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match048.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/server.c (8%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match087.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/client.c (6%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match151.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/client.c (4%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 19</td>
+                <td><a href="comparisons/match152.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_1/client.c (4%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-8" style="display:none;">
+                <td style="padding-left: 40px;">└─ 20</td>
+                <td><a href="comparisons/match165.html" target="_blank">Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_1/client.c (4%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+
+        <tr class="student-row odd high-risk" onclick="toggleDetails(9)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-9">▶</span> 9</td>
+            <td><strong>Nirja Basawa</strong></td>
+            <td style="text-align:center;">9</td>
+            <td style="text-align:center;">25</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">89%</td>
+            <td style="text-align:center;">🔴 High Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match101.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/packet.h (89%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">89%</td>
+                <td style="text-align:right;">26</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match002.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server.c (28%)</a></td>
+                <td>Vishwas Milap Patel</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">28%</td>
+                <td style="text-align:right;">52</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match023.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client.c (10%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match032.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server.c (10%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">23</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match033.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server.c (10%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match102.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client2.c (10%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match104.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client2.c (10%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match135.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client2.c (9%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match137.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client2.c (9%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match049.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server2.c (8%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match051.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server2.c (8%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match052.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server.c (8%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match070.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client.c (8%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match093.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server2.c (6%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match094.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server.c (6%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match103.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client.c (6%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match105.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client.c (6%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match108.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client.c (6%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 19</td>
+                <td><a href="comparisons/match109.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client.c (6%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 20</td>
+                <td><a href="comparisons/match133.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server2.c (5%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 21</td>
+                <td><a href="comparisons/match134.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client.c (5%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 22</td>
+                <td><a href="comparisons/match136.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client.c (5%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 23</td>
+                <td><a href="comparisons/match138.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/client.c (5%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 24</td>
+                <td><a href="comparisons/match166.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server2.c (5%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-9" style="display:none;">
+                <td style="padding-left: 40px;">└─ 25</td>
+                <td><a href="comparisons/match167.html" target="_blank">Nirja_Basawa/CSEN233-PA-NirjaBasawa/server.c (5%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+
+        <tr class="student-row even low-risk" onclick="toggleDetails(10)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-10">▶</span> 10</td>
+            <td><strong>Pinaki Raj</strong></td>
+            <td style="text-align:center;">9</td>
+            <td style="text-align:center;">16</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">22%</td>
+            <td style="text-align:center;">🟢 Low Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match007.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/server.c (22%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">22%</td>
+                <td style="text-align:right;">52</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match016.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-2/server.c (21%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">21%</td>
+                <td style="text-align:right;">21</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match026.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/server.c (12%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match039.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/server.c (11%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match111.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-2/server.c (10%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match081.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/server.c (9%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">35</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match090.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/server.c (8%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match091.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/server.c (8%)</a></td>
+                <td>Vishwas Milap Patel</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match112.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/server.c (7%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match164.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-2/client.c (7%)</a></td>
+                <td>Zixuan Zhai</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match165.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/server.c (6%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match168.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/server.c (6%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match092.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/client.c (5%)</a></td>
+                <td>Vishwas Milap Patel</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match098.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/client.c (5%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match100.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/client.c (5%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-10" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match130.html" target="_blank">Pinaki_Raj/CSEN233-Programming_Assignment/PA-1/client.c (4%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">30</td>
+            </tr>
+
+        <tr class="student-row odd medium-risk" onclick="toggleDetails(11)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-11">▶</span> 11</td>
+            <td><strong>Ragha Srilakshmi Sumithra Mounika Yalamarthy</strong></td>
+            <td style="text-align:center;">10</td>
+            <td style="text-align:center;">21</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">45%</td>
+            <td style="text-align:center;">🟡 Medium Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match062.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.h (45%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">45%</td>
+                <td style="text-align:right;">48</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match065.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.h (45%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">45%</td>
+                <td style="text-align:right;">35</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match071.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.h (44%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">44%</td>
+                <td style="text-align:right;">30</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match019.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P2/packets_2.h (43%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">43%</td>
+                <td style="text-align:right;">40</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match083.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.h (41%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">41%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match153.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.h (29%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">29%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match053.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.c (16%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">16%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match076.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.c (15%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">15%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match077.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.c (15%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">15%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match034.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P2/server_2.c (12%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match035.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/UDPserver_1.c (12%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match039.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/UDPserver_1.c (12%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match043.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P2/packets_2.c (11%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">15</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match046.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/UDPserver_1.c (11%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match047.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/UDPserver_1.c (11%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match055.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/UDPserver_1.c (10%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match154.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.c (10%)</a></td>
+                <td>Vishwas Milap Patel</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match063.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P2/server_2.c (9%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 19</td>
+                <td><a href="comparisons/match093.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P2/server_2.c (8%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 20</td>
+                <td><a href="comparisons/match094.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P2/server_2.c (8%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-11" style="display:none;">
+                <td style="padding-left: 40px;">└─ 21</td>
+                <td><a href="comparisons/match147.html" target="_blank">Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P2/client_2.c (4%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">4%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+
+        <tr class="student-row even low-risk" onclick="toggleDetails(12)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-12">▶</span> 12</td>
+            <td><strong>Ritvik Nayak</strong></td>
+            <td style="text-align:center;">1</td>
+            <td style="text-align:center;">1</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">8%</td>
+            <td style="text-align:center;">🟢 Low Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-12" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match082.html" target="_blank">Ritvik_Nayak/CSEN233-ProgrammingAssignment-RitvikNayak/part2/server.c (8%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+
+        <tr class="student-row odd medium-risk" onclick="toggleDetails(13)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-13">▶</span> 13</td>
+            <td><strong>Ruiwen Guan</strong></td>
+            <td style="text-align:center;">11</td>
+            <td style="text-align:center;">39</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">60%</td>
+            <td style="text-align:center;">🟡 Medium Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match114.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/packet.h (60%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">60%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match113.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/packet.h (57%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">57%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match145.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/packet.h (53%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">53%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match146.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/packet.h (53%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">53%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match143.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/packet.h (51%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">51%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match144.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/packet.h (51%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">51%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match006.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (22%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">22%</td>
+                <td style="text-align:right;">39</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match011.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/server.c (21%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">21%</td>
+                <td style="text-align:right;">38</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match012.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (16%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">16%</td>
+                <td style="text-align:right;">28</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match021.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/server.c (16%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">16%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match023.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/client.c (15%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">15%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match024.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/client.c (15%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">15%</td>
+                <td style="text-align:right;">19</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match025.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/client.c (15%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">15%</td>
+                <td style="text-align:right;">19</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match037.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/server.c (14%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">14%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match014.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/server.c (13%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">13%</td>
+                <td style="text-align:right;">35</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match038.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/client.c (13%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">13%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match055.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/server.c (12%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match056.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/client.c (11%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 19</td>
+                <td><a href="comparisons/match057.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/client.c (11%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 20</td>
+                <td><a href="comparisons/match044.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (10%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 21</td>
+                <td><a href="comparisons/match045.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (10%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 22</td>
+                <td><a href="comparisons/match035.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/server.c (9%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 23</td>
+                <td><a href="comparisons/match050.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/server.c (8%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 24</td>
+                <td><a href="comparisons/match132.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/client.c (8%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 25</td>
+                <td><a href="comparisons/match148.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/client.c (8%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 26</td>
+                <td><a href="comparisons/match157.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/server.c (8%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 27</td>
+                <td><a href="comparisons/match158.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA1/server.c (8%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 28</td>
+                <td><a href="comparisons/match090.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/server.c (7%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 29</td>
+                <td><a href="comparisons/match119.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (7%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 30</td>
+                <td><a href="comparisons/match120.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (7%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 31</td>
+                <td><a href="comparisons/match095.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/server.c (6%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 32</td>
+                <td><a href="comparisons/match110.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/server.c (6%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">8</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 33</td>
+                <td><a href="comparisons/match118.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/server.c (6%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 34</td>
+                <td><a href="comparisons/match147.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (6%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 35</td>
+                <td><a href="comparisons/match160.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (6%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 36</td>
+                <td><a href="comparisons/match162.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (6%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 37</td>
+                <td><a href="comparisons/match163.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (6%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 38</td>
+                <td><a href="comparisons/match179.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/client.c (6%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-13" style="display:none;">
+                <td style="padding-left: 40px;">└─ 39</td>
+                <td><a href="comparisons/match131.html" target="_blank">Ruiwen_Guan/233-project-Ruiwen/PA2/server.c (5%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+
+        <tr class="student-row even low-risk" onclick="toggleDetails(14)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-14">▶</span> 14</td>
+            <td><strong>Srivatsa Puranam</strong></td>
+            <td style="text-align:center;">6</td>
+            <td style="text-align:center;">12</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">14%</td>
+            <td style="text-align:center;">🟢 Low Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match021.html" target="_blank">Srivatsa_Puranam/CN-Programming/server.c (14%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">14%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match015.html" target="_blank">Srivatsa_Puranam/CN-Programming/server2.c (13%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">13%</td>
+                <td style="text-align:right;">19</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match040.html" target="_blank">Srivatsa_Puranam/CN-Programming/client2.c (10%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">7</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match082.html" target="_blank">Srivatsa_Puranam/CN-Programming/server2.c (7%)</a></td>
+                <td>Ritvik Nayak</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match117.html" target="_blank">Srivatsa_Puranam/CN-Programming/client2.c (7%)</a></td>
+                <td>Vishwas Milap Patel</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">4</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match118.html" target="_blank">Srivatsa_Puranam/CN-Programming/server.c (7%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match143.html" target="_blank">Srivatsa_Puranam/CN-Programming/server.c (7%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match145.html" target="_blank">Srivatsa_Puranam/CN-Programming/server.c (7%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match149.html" target="_blank">Srivatsa_Puranam/CN-Programming/server.c (7%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match144.html" target="_blank">Srivatsa_Puranam/CN-Programming/client.c (2%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">2%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match146.html" target="_blank">Srivatsa_Puranam/CN-Programming/client.c (2%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">2%</td>
+                <td style="text-align:right;">17</td>
+            </tr>
+            <tr class="detail-row detail-14" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match150.html" target="_blank">Srivatsa_Puranam/CN-Programming/client.c (2%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">2%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+
+        <tr class="student-row odd high-risk" onclick="toggleDetails(15)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-15">▶</span> 15</td>
+            <td><strong>Vishwas Milap Patel</strong></td>
+            <td style="text-align:center;">7</td>
+            <td style="text-align:center;">9</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">89%</td>
+            <td style="text-align:center;">🔴 High Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-15" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match091.html" target="_blank">Vishwas_Milap_Patel/Assignment-1-Submission/protocol.h (89%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">89%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-15" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match092.html" target="_blank">Vishwas_Milap_Patel/Assignment-1-Submission/protocol.h (89%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">89%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-15" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match097.html" target="_blank">Vishwas_Milap_Patel/Assignment-1-Submission/protocol.h (89%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">89%</td>
+                <td style="text-align:right;">24</td>
+            </tr>
+            <tr class="detail-row detail-15" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match099.html" target="_blank">Vishwas_Milap_Patel/Assignment-1-Submission/protocol.h (89%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #e74c3c;">89%</td>
+                <td style="text-align:right;">27</td>
+            </tr>
+            <tr class="detail-row detail-15" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match154.html" target="_blank">Vishwas_Milap_Patel/Assignment-1-Submission/utils.c (53%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">53%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-15" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match002.html" target="_blank">Vishwas_Milap_Patel/Assignment-1-Submission/server.c (37%)</a></td>
+                <td>Nirja Basawa</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">37%</td>
+                <td style="text-align:right;">52</td>
+            </tr>
+            <tr class="detail-row detail-15" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match036.html" target="_blank">Vishwas_Milap_Patel/Assignment-2-Submission/client.c (13%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">13%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-15" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match117.html" target="_blank">Vishwas_Milap_Patel/Assignment-2-Submission/utils.c (12%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">4</td>
+            </tr>
+            <tr class="detail-row detail-15" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match121.html" target="_blank">Vishwas_Milap_Patel/Assignment-2-Submission/utils.c (12%)</a></td>
+                <td>Kshama Girish Mannari</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">4</td>
+            </tr>
+
+        <tr class="student-row even medium-risk" onclick="toggleDetails(16)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-16">▶</span> 16</td>
+            <td><strong>Yitang Li</strong></td>
+            <td style="text-align:center;">10</td>
+            <td style="text-align:center;">36</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">46%</td>
+            <td style="text-align:center;">🟡 Medium Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match001.html" target="_blank">Yitang_Li/CSEN233/server1.c (46%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #f39c12;">46%</td>
+                <td style="text-align:right;">60</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match130.html" target="_blank">Yitang_Li/CSEN233/include/protocol.h (27%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">27%</td>
+                <td style="text-align:right;">30</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match153.html" target="_blank">Yitang_Li/CSEN233/include/protocol.h (24%)</a></td>
+                <td>Ragha Srilakshmi Sumithra Mounika Yalamarthy</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">24%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match155.html" target="_blank">Yitang_Li/CSEN233/include/protocol.h (24%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">24%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match156.html" target="_blank">Yitang_Li/CSEN233/include/protocol.h (24%)</a></td>
+                <td>Larry Shi</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">24%</td>
+                <td style="text-align:right;">22</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match159.html" target="_blank">Yitang_Li/CSEN233/include/protocol.h (24%)</a></td>
+                <td>Jesudas Kuruvilla George</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">24%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match161.html" target="_blank">Yitang_Li/CSEN233/include/protocol.h (24%)</a></td>
+                <td>Alexander Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">24%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match005.html" target="_blank">Yitang_Li/CSEN233/server1.c (20%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">20%</td>
+                <td style="text-align:right;">29</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match018.html" target="_blank">Yitang_Li/CSEN233/server1.c (12%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">30</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match029.html" target="_blank">Yitang_Li/CSEN233/server1.c (11%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match028.html" target="_blank">Yitang_Li/CSEN233/server2.c (10%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match030.html" target="_blank">Yitang_Li/CSEN233/server2.c (10%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">10%</td>
+                <td style="text-align:right;">18</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match066.html" target="_blank">Yitang_Li/CSEN233/server2.c (8%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match067.html" target="_blank">Yitang_Li/CSEN233/server2.c (8%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match068.html" target="_blank">Yitang_Li/CSEN233/server1.c (8%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 16</td>
+                <td><a href="comparisons/match069.html" target="_blank">Yitang_Li/CSEN233/server1.c (8%)</a></td>
+                <td>Yunjia Zheng</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 17</td>
+                <td><a href="comparisons/match072.html" target="_blank">Yitang_Li/CSEN233/server2.c (8%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 18</td>
+                <td><a href="comparisons/match073.html" target="_blank">Yitang_Li/CSEN233/server1.c (8%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 19</td>
+                <td><a href="comparisons/match074.html" target="_blank">Yitang_Li/CSEN233/server2.c (8%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 20</td>
+                <td><a href="comparisons/match075.html" target="_blank">Yitang_Li/CSEN233/server1.c (8%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 21</td>
+                <td><a href="comparisons/match079.html" target="_blank">Yitang_Li/CSEN233/server2.c (8%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 22</td>
+                <td><a href="comparisons/match080.html" target="_blank">Yitang_Li/CSEN233/server2.c (8%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">16</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 23</td>
+                <td><a href="comparisons/match119.html" target="_blank">Yitang_Li/CSEN233/client2.c (8%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 24</td>
+                <td><a href="comparisons/match124.html" target="_blank">Yitang_Li/CSEN233/client2.c (8%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 25</td>
+                <td><a href="comparisons/match128.html" target="_blank">Yitang_Li/CSEN233/client2.c (8%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">8%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 26</td>
+                <td><a href="comparisons/match177.html" target="_blank">Yitang_Li/CSEN233/client2.c (7%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">7%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 27</td>
+                <td><a href="comparisons/match162.html" target="_blank">Yitang_Li/CSEN233/server2.c (5%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 28</td>
+                <td><a href="comparisons/match163.html" target="_blank">Yitang_Li/CSEN233/server1.c (5%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 29</td>
+                <td><a href="comparisons/match171.html" target="_blank">Yitang_Li/CSEN233/server2.c (5%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 30</td>
+                <td><a href="comparisons/match172.html" target="_blank">Yitang_Li/CSEN233/server1.c (5%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 31</td>
+                <td><a href="comparisons/match175.html" target="_blank">Yitang_Li/CSEN233/server2.c (5%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 32</td>
+                <td><a href="comparisons/match176.html" target="_blank">Yitang_Li/CSEN233/server1.c (5%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">10</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 33</td>
+                <td><a href="comparisons/match120.html" target="_blank">Yitang_Li/CSEN233/client1.c (3%)</a></td>
+                <td>Ruiwen Guan</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">3%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 34</td>
+                <td><a href="comparisons/match125.html" target="_blank">Yitang_Li/CSEN233/client1.c (3%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">3%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 35</td>
+                <td><a href="comparisons/match129.html" target="_blank">Yitang_Li/CSEN233/client1.c (3%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">3%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-16" style="display:none;">
+                <td style="padding-left: 40px;">└─ 36</td>
+                <td><a href="comparisons/match178.html" target="_blank">Yitang_Li/CSEN233/client1.c (3%)</a></td>
+                <td>Diola Dsouza</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">3%</td>
+                <td style="text-align:right;">9</td>
+            </tr>
+
+        <tr class="student-row odd low-risk" onclick="toggleDetails(17)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-17">▶</span> 17</td>
+            <td><strong>Yunjia Zheng</strong></td>
+            <td style="text-align:center;">6</td>
+            <td style="text-align:center;">15</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">15%</td>
+            <td style="text-align:center;">🟢 Low Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match026.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server.c (15%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">15%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match059.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server.c (12%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 3</td>
+                <td><a href="comparisons/match061.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server.c (12%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 4</td>
+                <td><a href="comparisons/match064.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server.c (12%)</a></td>
+                <td>Kaicheng Luo</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 5</td>
+                <td><a href="comparisons/match067.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server.c (12%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 6</td>
+                <td><a href="comparisons/match069.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server.c (12%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">12%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 7</td>
+                <td><a href="comparisons/match015.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server2.c (11%)</a></td>
+                <td>Srivatsa Puranam</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">11%</td>
+                <td style="text-align:right;">19</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 8</td>
+                <td><a href="comparisons/match123.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server.c (9%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">14</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 9</td>
+                <td><a href="comparisons/match127.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server.c (9%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">9%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 10</td>
+                <td><a href="comparisons/match058.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server2.c (6%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 11</td>
+                <td><a href="comparisons/match060.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server2.c (6%)</a></td>
+                <td>Aman Nagarkar</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">13</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 12</td>
+                <td><a href="comparisons/match066.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server2.c (6%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 13</td>
+                <td><a href="comparisons/match068.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server2.c (6%)</a></td>
+                <td>Yitang Li</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">6%</td>
+                <td style="text-align:right;">12</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 14</td>
+                <td><a href="comparisons/match122.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server2.c (5%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">14</td>
+            </tr>
+            <tr class="detail-row detail-17" style="display:none;">
+                <td style="padding-left: 40px;">└─ 15</td>
+                <td><a href="comparisons/match126.html" target="_blank">Yunjia_Zheng/YunjiaZheng-programming_proj/server2.c (5%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">11</td>
+            </tr>
+
+        <tr class="student-row even low-risk" onclick="toggleDetails(18)" style="cursor:pointer;">
+            <td><span class="toggle-icon" id="icon-18">▶</span> 18</td>
+            <td><strong>Zixuan Zhai</strong></td>
+            <td style="text-align:center;">2</td>
+            <td style="text-align:center;">2</td>
+            <td style="text-align:center; font-weight:bold; font-size:18px;">28%</td>
+            <td style="text-align:center;">🟢 Low Risk</td>
+        </tr>
+        
+            <tr class="detail-row detail-18" style="display:none;">
+                <td style="padding-left: 40px;">└─ 1</td>
+                <td><a href="comparisons/match096.html" target="_blank">Zixuan_Zhai/csen-233/assignment1/src/protocol.h (28%)</a></td>
+                <td>John Luke Giannini</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">28%</td>
+                <td style="text-align:right;">32</td>
+            </tr>
+            <tr class="detail-row detail-18" style="display:none;">
+                <td style="padding-left: 40px;">└─ 2</td>
+                <td><a href="comparisons/match164.html" target="_blank">Zixuan_Zhai/csen-233/assignment2/src/client2.c (5%)</a></td>
+                <td>Pinaki Raj</td>
+                <td style="text-align:center; font-weight:bold; color: #27ae60;">5%</td>
+                <td style="text-align:right;">20</td>
+            </tr>
+</tbody>
+</table>
+
+<div class="footer">
+<p><strong>How to use this offline report:</strong></p>
+<p>1. Review students with High Risk (red) or Medium Risk (yellow) flags</p>
+<p>2. Click on a student row to see all their plagiarism cases</p>
+<p>3. Click the blue file links to see detailed side-by-side code comparison</p>
+<p>4. This report works completely offline and will never expire</p>
+<br>
+<p>Generated by MOSS (Measure of Software Similarity) - Stanford University</p>
+<p>Complete offline version - All comparison pages and frames stored locally</p>
+</div>
+</div>
+
+<script>
+function toggleDetails(studentId) {
+    const details = document.querySelectorAll('.detail-' + studentId);
+    const icon = document.getElementById('icon-' + studentId);
+    const isHidden = details[0].style.display === 'none';
+    
+    details.forEach(row => {
+        row.style.display = isHidden ? 'table-row' : 'none';
+    });
+    
+    if (isHidden) {
+        icon.classList.add('open');
+        icon.textContent = '▼';
+    } else {
+        icon.classList.remove('open');
+        icon.textContent = '▶';
+    }
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'e' || e.key === 'E') {
+        const firstDetail = document.querySelector('.detail-row');
+        const shouldShow = firstDetail.style.display === 'none';
+        
+        document.querySelectorAll('.detail-row').forEach(row => {
+            row.style.display = shouldShow ? 'table-row' : 'none';
+        });
+        
+        document.querySelectorAll('.toggle-icon').forEach(icon => {
+            if (shouldShow) {
+                icon.classList.add('open');
+                icon.textContent = '▼';
+            } else {
+                icon.classList.remove('open');
+                icon.textContent = '▶';
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

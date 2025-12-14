@@ -1,0 +1,12 @@
+Server listening on port 9001
+ACK sent for packet 1
+ACK sent for packet 2
+ACK sent for packet 3
+ACK sent for packet 4
+ACK sent for packet 5
+First batch finished: resetting expected segment to 1 for Phase 2
+ACK sent for packet 1
+Packet 2 length mismatch (len field=?? actual=??)
+Packet 3 missing End of Packet identifier
+Packet 1 duplicate (expected 2)
+Packet 20 out of sequence (expected 2)

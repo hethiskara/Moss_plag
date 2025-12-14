@@ -1,0 +1,142 @@
+<HTML>
+<HEAD>
+<TITLE>Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P2/packets_2.c<p><PRE>
+#include "packets_2.h"
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+// ======================================================================
+//             PACKET CREATION FUNCTIONS (REQUEST / RESPONSES)
+// ======================================================================
+
+// Build an Access Request Packet
+<A NAME="1"></A><FONT color = #00FF00><A HREF="match94-0.html#1" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_1_5.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+void mkAccReqPkt(AccessReqPkt *reqPkt, uint8_t cliId, uint8_t techTyp, uint32_t subNo)
+{
+    reqPkt-&gt;startHdr = startPktId;
+    reqPkt-&gt;cliId = cliId;
+    reqPkt-&gt;accPerm = accPerReq;
+    reqPkt-&gt;segNo = 0;
+</FONT>    reqPkt-&gt;payLen = 5;
+    reqPkt-&gt;techTyp = techTyp;
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match94-0.html#0" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_5.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    reqPkt-&gt;subNo = subNo;
+    reqPkt-&gt;endHdr = endPktId;
+}
+
+// Build a Not-Paid Response Packet
+void mkNotPaidPkt(NotPaidRespPkt *respPkt, uint8_t cliId, uint8_t techTyp, uint32_t subNo)
+{
+    respPkt-&gt;startHdr = startPktId;
+    respPkt-&gt;cliId = cliId;
+</FONT>    respPkt-&gt;notPaidResp = notPaidCode;
+    respPkt-&gt;segNo = 0;
+    respPkt-&gt;payLen = 5;
+    respPkt-&gt;techTyp = techTyp;
+    respPkt-&gt;subNo = subNo;
+    respPkt-&gt;endHdr = endPktId;
+}
+
+// Build a Subscriber-Does-Not-Exist Response Packet
+void mkNotExistPkt(NotExistRespPkt *respPkt, uint8_t cliId, uint8_t techTyp, uint32_t subNo)
+{
+    respPkt-&gt;startHdr = startPktId;
+    respPkt-&gt;cliId = cliId;
+    respPkt-&gt;notExistResp = notExistCode;
+    respPkt-&gt;segNo = 0;
+    respPkt-&gt;payLen = 5;
+    respPkt-&gt;techTyp = techTyp;
+    respPkt-&gt;subNo = subNo;
+    respPkt-&gt;endHdr = endPktId;
+}
+
+// Build an Access-OK Response Packet
+void mkAccOkPkt(AccessOkRespPkt *respPkt, uint8_t cliId, uint8_t techTyp, uint32_t subNo)
+{
+    respPkt-&gt;startHdr = startPktId;
+    respPkt-&gt;cliId = cliId;
+    respPkt-&gt;accessOkResp = accessOkCode;
+    respPkt-&gt;segNo = 0;
+    respPkt-&gt;payLen = 5;
+    respPkt-&gt;techTyp = techTyp;
+    respPkt-&gt;subNo = subNo;
+    respPkt-&gt;endHdr = endPktId;
+}
+
+// ======================================================================
+//                       PACKET DISPLAY UTILITIES
+// ======================================================================
+
+// Display Access Request Packet Details
+void dispAccReqPkt(const AccessReqPkt *reqPkt)
+{
+    printf("&gt;&gt;&gt; ACCESS REQUEST PACKET &lt;&lt;&lt;\n");
+    printf("| Start Header      : 0x%04X\n", reqPkt-&gt;startHdr);
+    printf("| Client ID         : %u\n", reqPkt-&gt;cliId);
+    printf("| Permission Code   : 0x%04X\n", reqPkt-&gt;accPerm);
+    printf("| Segment Number    : %u\n", reqPkt-&gt;segNo);
+    printf("| Payload Length    : %u\n", reqPkt-&gt;payLen);
+    printf("| Technology Type   : 0x%02X\n", reqPkt-&gt;techTyp);
+    printf("| Subscriber Number : %u\n", reqPkt-&gt;subNo);
+    printf("| End Header        : 0x%04X\n", reqPkt-&gt;endHdr);
+    printf("| Packet Size       : %zu bytes\n", sizeof(*reqPkt));
+    printf("---------------------------------------------\n");
+}
+
+// Display Not-Paid Response Packet
+void dispNotPaidPkt(const NotPaidRespPkt *respPkt)
+{
+    printf("*** NOT-PAID RESPONSE PACKET ***\n");
+    printf("Start Header  : 0x%04X\n", respPkt-&gt;startHdr);
+    printf("Client ID     : %u\n", respPkt-&gt;cliId);
+    printf("Not Paid Code : 0x%04X\n", respPkt-&gt;notPaidResp);
+    printf("Segment No    : %u\n", respPkt-&gt;segNo);
+    printf("Length Field  : %u\n", respPkt-&gt;payLen);
+    printf("Tech Type     : 0x%02X\n", respPkt-&gt;techTyp);
+    printf("Subscriber ID : %u\n", respPkt-&gt;subNo);
+    printf("End Header    : 0x%04X\n", respPkt-&gt;endHdr);
+    printf("Total Size    : %zu bytes\n", sizeof(*respPkt));
+    printf("--------------------------------\n");
+}
+
+// Display Not-Exist Response Packet
+void dispNotExistPkt(const NotExistRespPkt *respPkt)
+{
+    printf("### SUBSCRIBER-NOT-FOUND RESPONSE ###\n");
+    printf("Start Header     : 0x%04X\n", respPkt-&gt;startHdr);
+    printf("Client ID        : %u\n", respPkt-&gt;cliId);
+    printf("Not Exist Code   : 0x%04X\n", respPkt-&gt;notExistResp);
+    printf("Segment Number   : %u\n", respPkt-&gt;segNo);
+    printf("Payload Length   : %u\n", respPkt-&gt;payLen);
+    printf("Technology Code  : 0x%02X\n", respPkt-&gt;techTyp);
+    printf("Subscriber Number: %u\n", respPkt-&gt;subNo);
+    printf("End Header       : 0x%04X\n", respPkt-&gt;endHdr);
+    printf("Packet Size      : %zu bytes\n", sizeof(*respPkt));
+    printf("---------------------------------------\n");
+}
+
+// Display Access-OK Response Packet
+void dispAccOkPkt(const AccessOkRespPkt *respPkt)
+{
+    printf("@@@ ACCESS-OK RESPONSE PACKET @@@\n");
+    printf("Start Header      : 0x%04X\n", respPkt-&gt;startHdr);
+    printf("Client ID         : %u\n", respPkt-&gt;cliId);
+    printf("Access OK Code    : 0x%04X\n", respPkt-&gt;accessOkResp);
+    printf("Segment Number    : %u\n", respPkt-&gt;segNo);
+    printf("Payload Length    : %u\n", respPkt-&gt;payLen);
+    printf("Technology Type   : 0x%02X\n", respPkt-&gt;techTyp);
+    printf("Subscriber Number : %u\n", respPkt-&gt;subNo);
+    printf("End Header        : 0x%04X\n", respPkt-&gt;endHdr);
+    printf("Total Packet Size : %zu bytes\n", sizeof(*respPkt));
+    printf("****************************************************\n");
+}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

@@ -1,0 +1,75 @@
+<HTML>
+<HEAD>
+<TITLE>Alexander_Luo/p1/helper.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_1/protocol.c<p><PRE>
+/*
+Larry Shi
+07700019497
+*/
+#include "protocol.h"
+
+<A NAME="2"></A><FONT color = #0000FF><A HREF="match25-0.html#2" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_2_14.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+void set_data_packet(DATA_PACKET *packet, UINT8 client_id, UINT8 sequence_number, UINT8 length, char *payload)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;sequence_number = sequence_number;
+    packet-&gt;length = length;
+</FONT><A NAME="0"></A><FONT color = #FF0000><A HREF="match25-0.html#0" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_25.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    memcpy(packet-&gt;payload, payload, length);
+}
+
+void set_ack_packet(ACK_PACKET *packet, UINT8 client_id, UINT8 sequence_number)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;sequence_number = sequence_number;
+}
+
+void set_reject_packet(REJECT_PACKET *packet, UINT8 client_id, REJECT_SUB_CODE sub_code, UINT8 sequence_number)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;sub_code = sub_code;
+    packet-&gt;sequence_number = sequence_number;
+</FONT>}
+
+void reset_data_packet(DATA_PACKET *packet)
+{
+    packet-&gt;start_of_packet = START_OF_PACKET;
+<A NAME="3"></A><FONT color = #00FFFF><A HREF="match25-0.html#3" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_3_13.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = DATA_PACKET_CODE;
+    packet-&gt;sequence_number = DEFAULT_VALUE;
+    packet-&gt;length = DEFAULT_VALUE;
+    memset(packet-&gt;payload, DEFAULT_VALUE, sizeof(packet-&gt;payload));
+</FONT>    packet-&gt;end_of_packet = END_OF_PACKET;
+}
+
+void reset_ack_packet(ACK_PACKET *packet)
+{
+<A NAME="1"></A><FONT color = #00FF00><A HREF="match25-0.html#1" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_1_15.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    packet-&gt;start_of_packet = START_OF_PACKET;
+    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = ACK_PACKET_CODE;
+    packet-&gt;sequence_number = DEFAULT_VALUE;
+    packet-&gt;end_of_packet = END_OF_PACKET;
+}
+
+void reset_reject_packet(REJECT_PACKET *packet)
+{
+    packet-&gt;start_of_packet = START_OF_PACKET;
+</FONT>    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = REJECT_PACKET_CODE;
+    packet-&gt;sub_code = DEFAULT_VALUE;
+    packet-&gt;sequence_number = DEFAULT_VALUE;
+    packet-&gt;end_of_packet = END_OF_PACKET;
+}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

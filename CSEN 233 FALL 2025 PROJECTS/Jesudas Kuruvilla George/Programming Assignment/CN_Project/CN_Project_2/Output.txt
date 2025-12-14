@@ -1,0 +1,23 @@
+Server terminal:
+Server listening on port 9001...
+Received request from client 1, Subscriber: 4085546805, Tech: 4
+Response sent with code 0xFFFB
+Received request from client 2, Subscriber: 4086668821, Tech: 3
+Response sent with code 0xFFF9
+Received request from client 3, Subscriber: 9999999999, Tech: 4
+Response sent with code 0xFFFA
+Received request from client 4, Subscriber: 4085546805, Tech: 3
+Response sent with code 0xFFFA
+
+Client terminal:
+Client 1: Request sent (Subscriber: 4085546805, Tech: 4)
+Client 1: Response received. Status code: 0xFFFB
+
+Client 2: Request sent (Subscriber: 4086668821, Tech: 3)
+Client 2: Response received. Status code: 0xFFF9
+
+Client 3: Request sent (Subscriber: 9999999999, Tech: 4)
+Client 3: Response received. Status code: 0xFFFA
+
+Client 4: Request sent (Subscriber: 4085546805, Tech: 3)
+Client 4: Response received. Status code: 0xFFFA

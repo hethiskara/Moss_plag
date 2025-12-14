@@ -1,0 +1,167 @@
+<HTML>
+<HEAD>
+<TITLE>Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/client.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Ruiwen_Guan/233-project-Ruiwen/PA1/client.c<p><PRE>
+/* This is the client file that sends packets to the server.
+ * Author: Ruiwen Guan
+ */
+#include "packet.h"
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;arpa/inet.h&gt;
+#include &lt;sys/socket.h&gt;
+#include &lt;sys/time.h&gt;
+
+#define SERVER_PORT 8080
+#define SERVER_IP "127.0.0.1"
+#define CLIENT_ID 0x01
+#define TIMEOUT_SEC 3
+#define MAX_RETRIES 3
+
+/* This function waits for ACK or resend the packet */
+int send_and_wait(int sockfd, DataPacket *pkt, struct sockaddr_in *serverAddr)
+{
+    socklen_t addrLen = sizeof(*serverAddr);
+    fd_set readfds;
+    struct timeval timeout;
+
+    int retries = 0;
+    while (retries &lt; MAX_RETRIES)
+    {
+        // send again the packet
+        ssize_t sent = sendto(
+            sockfd,
+            pkt,
+            sizeof(DataPacket),
+            0,
+            (struct sockaddr *)serverAddr,
+            addrLen);
+
+        if (sent &lt; 0)
+        {
+            perror("sendto failed");
+            exit(1);
+        }
+
+        printf("Sent packet #%d (attempt %d)\n", pkt-&gt;segNum, retries + 1);
+        // Setup timer
+        FD_ZERO(&readfds);
+        FD_SET(sockfd, &readfds);
+
+        timeout.tv_sec = TIMEOUT_SEC;
+<A NAME="1"></A><FONT color = #00FF00><A HREF="match67-0.html#1" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_1_5.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+        timeout.tv_usec = 0;
+
+        int rv = select(sockfd + 1, &readfds, NULL, NULL, &timeout);
+
+        if (rv == 0)
+</FONT>        {
+            printf("ACK timer expired. No response from server.\n");
+            retries++;
+            continue; // retry
+        }
+        else if (rv &lt; 0)
+        {
+            perror("select failed");
+            exit(1);
+        }
+        unsigned char buffer[512];
+        ssize_t received = recvfrom(
+            sockfd,
+            buffer,
+            sizeof(buffer),
+            0,
+            NULL,
+            NULL);
+        AckPacket *ack = (AckPacket *)buffer;
+        RejectPacket *rej = (RejectPacket *)buffer;
+        if (ack-&gt;type == ACK)
+        {
+            printf("Received ACK for packet %d\n", ack-&gt;segNum);
+            return 1;
+        }
+        else if (ack-&gt;type == REJECT)
+        {
+            printf("Received REJECT (subcode=0x%X) for packet %d\n", rej-&gt;subcode, rej-&gt;segNum);
+            retries++;
+        }
+    }
+    printf("Server does not respond\n");
+    return 0;
+}
+
+void build_packet(DataPacket *pkt, unsigned char segNum, const char *msg)
+{
+    memset(pkt, 0, sizeof(DataPacket));
+
+    pkt-&gt;startID = START_ID;
+    pkt-&gt;clientID = CLIENT_ID;
+    pkt-&gt;type = DATA;
+    pkt-&gt;segNum = segNum;
+    pkt-&gt;length = strlen(msg);
+    strcpy(pkt-&gt;payload, msg);
+    pkt-&gt;endID = END_ID;
+}
+
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match67-0.html#0" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_9.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+int main()
+{
+    int sockfd;
+    struct sockaddr_in serverAddr;
+    sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (sockfd &lt; 0)
+    {
+        perror("Socket failed.");
+        return 1;
+    }
+    memset(&serverAddr, 0, sizeof(serverAddr));
+    serverAddr.sin_family = AF_INET;
+    serverAddr.sin_port = htons(SERVER_PORT);
+    inet_pton(AF_INET, SERVER_IP, &serverAddr.sin_addr);
+</FONT>
+    DataPacket pkt;
+    printf("Round 1: sending all correct packets.\n");
+    for (int i = 1; i &lt;= 5; i++)
+    {
+        char msg[50];
+        sprintf(msg, "Hello packet %d", i);
+
+        build_packet(&pkt, i, msg);
+        send_and_wait(sockfd, &pkt, &serverAddr);
+    }
+    printf("Round 2: 1 correct and 4 errors.\n");
+    // 1. Correct packet
+    build_packet(&pkt, 6, "Round 2 correct packet");
+    send_and_wait(sockfd, &pkt, &serverAddr);
+
+    // 2. Length mismatch
+    build_packet(&pkt, 7, "Wrong length test");
+    pkt.length = 10;
+    send_and_wait(sockfd, &pkt, &serverAddr);
+
+    // 3. Out of sequence
+    build_packet(&pkt, 9, "Out of sequence test");
+    send_and_wait(sockfd, &pkt, &serverAddr);
+
+    // 4. Missing endID
+    build_packet(&pkt, 8, "Bad endID");
+    pkt.endID = 0xFFF0; // wrong
+    send_and_wait(sockfd, &pkt, &serverAddr);
+
+    // 5. Duplicate (segNum 1)
+    build_packet(&pkt, 6, "Duplicate test");
+    send_and_wait(sockfd, &pkt, &serverAddr);
+
+    close(sockfd);
+    return 0;
+}</PRE>
+</PRE>
+</BODY>
+</HTML>

@@ -1,0 +1,81 @@
+Server started on 0.0.0.0:12345
+Waiting for packets from client...
+
+Received packet from Client 1
+  Segment No: 1
+  Payload Length: 96 bytes
+  Payload: This is packet 1 from client 1. This is packet 1 f...
+  SUCCESS: Packet is valid!
+  -> Sent ACK for segment 1
+
+Received packet from Client 1
+  Segment No: 2
+  Payload Length: 96 bytes
+  Payload: This is packet 2 from client 1. This is packet 2 f...
+  SUCCESS: Packet is valid!
+  -> Sent ACK for segment 2
+
+Received packet from Client 1
+  Segment No: 3
+  Payload Length: 96 bytes
+  Payload: This is packet 3 from client 1. This is packet 3 f...
+  SUCCESS: Packet is valid!
+  -> Sent ACK for segment 3
+
+Received packet from Client 1
+  Segment No: 4
+  Payload Length: 96 bytes
+  Payload: This is packet 4 from client 1. This is packet 4 f...
+  SUCCESS: Packet is valid!
+  -> Sent ACK for segment 4
+
+Received packet from Client 1
+  Segment No: 5
+  Payload Length: 96 bytes
+  Payload: This is packet 5 from client 1. This is packet 5 f...
+  SUCCESS: Packet is valid!
+  -> Sent ACK for segment 5
+
+Received packet from Client 1
+  Segment No: 6
+  Payload Length: 96 bytes
+  Payload: This is packet 6 from client 1. This is packet 6 f...
+  SUCCESS: Packet is valid!
+  -> Sent ACK for segment 6
+
+Received packet from Client 1
+  Segment No: 8
+  Payload Length: 96 bytes
+  Payload: This is packet 8 from client 1. This is packet 8 f...
+  ERROR: Out of sequence packet!
+    Expected segment: 7
+    Received segment: 8
+  -> Sent REJECT with sub-code: Out of Sequence
+
+Received packet from Client 1
+  Segment No: 7
+  Payload Length: 10 bytes
+  Payload: This is pa
+  ERROR: Length mismatch detected!
+    Length field: 10
+    Expected packet size: 19
+    Actual packet size: 105
+  -> Sent REJECT with sub-code: Length Mismatch
+
+Received packet from Client 1
+  Segment No: 7
+  Payload Length: 96 bytes
+  Payload: This is packet 7 from client 1. This is packet 7 f...
+  ERROR: End of packet identifier missing!
+    Expected: 0xFFFF
+    Got: 0xFFF0
+  -> Sent REJECT with sub-code: End of Packet Missing
+
+Received packet from Client 1
+  Segment No: 6
+  Payload Length: 96 bytes
+  Payload: This is packet 6 from client 1. This is packet 6 f...
+  ERROR: Duplicate packet detected!
+    Segment 6 has already been received
+  -> Sent REJECT with sub-code: Duplicate Packet
+

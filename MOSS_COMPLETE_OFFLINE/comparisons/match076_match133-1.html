@@ -1,0 +1,113 @@
+<HTML>
+<HEAD>
+<TITLE>Alexander_Luo/p1/helper.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.c<p><PRE>
+// Ragha Yalamarty
+// SCU id: 07700012596
+
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include "packet.h"
+
+// ======================================================================
+// Build and populate a DATA packet structure
+// ======================================================================
+void Make_DataPkt(uint8_t id_of_client, DataPkt *pkt, uint8_t no_of_segment, const char *payload)
+{
+    pkt-&gt;starting_id = STARTING_OF_PKT_ID;
+    pkt-&gt;id_of_client = id_of_client;
+    pkt-&gt;type_of_packet = PACKET_TYPEIS_DATA;
+    pkt-&gt;no_of_segment = no_of_segment;
+    pkt-&gt;length_of_payload = strlen(payload);
+
+    // Clear the payload buffer and copy message content
+    memset(pkt-&gt;payload, 0, MAX_POSSIBLE_PAYLOAD_SIZE);
+    strncpy(pkt-&gt;payload, payload, MAX_POSSIBLE_PAYLOAD_SIZE - 1);
+    pkt-&gt;payload[MAX_POSSIBLE_PAYLOAD_SIZE - 1] = '\0'; // Safety null-terminator
+
+    pkt-&gt;ending_id = ENDING_OF_PKT_ID;
+}
+
+// ======================================================================
+// Construct an ACK packet
+// ======================================================================
+void Make_AckPkt(uint8_t id_of_client, AckPkt *ack_pkt, uint8_t no_of_segment)
+{
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match133-0.html#0" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_7.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    ack_pkt-&gt;starting_id = STARTING_OF_PKT_ID;
+    ack_pkt-&gt;id_of_client = id_of_client;
+    ack_pkt-&gt;type_of_packet = PACKET_TYPEIS_ACK;
+    ack_pkt-&gt;segment_no_of_received = no_of_segment;
+    ack_pkt-&gt;ending_id = ENDING_OF_PKT_ID;
+}
+
+// ======================================================================
+// Construct a REJECT packet
+// ======================================================================
+void Make_RejectPkt(uint8_t id_of_client, RejectPkt *reject_pkt, uint16_t rejected_code, uint8_t no_of_segment)
+</FONT>{
+    reject_pkt-&gt;starting_id = STARTING_OF_PKT_ID;
+<A NAME="1"></A><FONT color = #00FF00><A HREF="match133-0.html#1" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_1_7.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    reject_pkt-&gt;id_of_client = id_of_client;
+    reject_pkt-&gt;type_of_packet = PACKET_TYPEIS_REJECT;
+    reject_pkt-&gt;rejected_sub_code = rejected_code;
+    reject_pkt-&gt;segment_no_of_received = no_of_segment;
+    reject_pkt-&gt;ending_id = ENDING_OF_PKT_ID;
+}
+
+// ======================================================================
+// Print the contents of a DATA packet
+// ======================================================================
+void DataPkt_Printing(const DataPkt *datapkt)
+</FONT>{
+    printf("\n******** DATA PACKET CONTENT ********\n");
+    printf("Start ID: 0x%04X\n", datapkt-&gt;starting_id);
+    printf("Client ID: %u\n", datapkt-&gt;id_of_client);
+    printf("Packet Type: 0x%04X\n", datapkt-&gt;type_of_packet);
+    printf("Segment No: %u\n", datapkt-&gt;no_of_segment);
+    printf("Payload Length: %u\n", datapkt-&gt;length_of_payload);
+    printf("Payload: \"%.*s\"\n", datapkt-&gt;length_of_payload, datapkt-&gt;payload);
+    printf("End ID: 0x%04X\n", datapkt-&gt;ending_id);
+    printf("Total Packet Size: %zu bytes\n", sizeof(*datapkt));
+    printf("********************************************\n");
+}
+
+// ======================================================================
+// Print the contents of an ACK packet
+// ======================================================================
+void AckPkt_Printing(const AckPkt *ackpkt)
+{
+    printf("\n******** ACK PACKET CONTENT ********\n");
+    printf("Start ID: 0x%04X\n", ackpkt-&gt;starting_id);
+    printf("Client ID: %u\n", ackpkt-&gt;id_of_client);
+    printf("Packet Type: 0x%04X\n", ackpkt-&gt;type_of_packet);
+    printf("Segment Acknowledged: %u\n", ackpkt-&gt;segment_no_of_received);
+    printf("End ID: 0x%04X\n", ackpkt-&gt;ending_id);
+    printf("Total Packet Size: %zu bytes\n", sizeof(*ackpkt));
+    printf("********************************************\n");
+}
+
+// ======================================================================
+// Print the contents of a REJECT packet
+// ======================================================================
+void RejectPkt_Printing(const RejectPkt *rejectpkt)
+{
+    printf("\n******** REJECT PACKET CONTENT ********\n");
+    printf("Start ID: 0x%04X\n", rejectpkt-&gt;starting_id);
+    printf("Client ID: %u\n", rejectpkt-&gt;id_of_client);
+    printf("Packet Type: 0x%04X\n", rejectpkt-&gt;type_of_packet);
+    printf("Reject Code: 0x%04X\n", rejectpkt-&gt;rejected_sub_code);
+    printf("Segment Number: %u\n", rejectpkt-&gt;segment_no_of_received);
+    printf("End ID: 0x%04X\n", rejectpkt-&gt;ending_id);
+    printf("Total Packet Size: %zu bytes\n", sizeof(*rejectpkt));
+    printf("********************************************\n");
+}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

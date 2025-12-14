@@ -1,0 +1,89 @@
+<HTML>
+<HEAD>
+<TITLE>Alexander_Luo/P2/helper.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Alexander_Luo/P2/helper.c<p><PRE>
+#include "helper.h"
+
+void error(const char *msg)
+{
+    perror(msg);
+    exit(EXIT_FAILURE);
+}
+
+SUBSCRIBER_PACKET_TYPE verify_subscriber(
+    verification_database_t verification_database[], uint8_t db_size, subscriber_packet_t *subscriber_packet)
+{
+    for (int i = 0; i &lt; db_size; i++)
+    {
+        if (verification_database[i].src_sub_no == subscriber_packet-&gt;src_sub_no &&
+            verification_database[i].technology == subscriber_packet-&gt;technology)
+        {
+            if (verification_database[i].paid)
+                return SUB_ACC_OK;
+            else
+                return SUB_NOT_PAID;
+        }
+    }
+    return SUB_NOT_EXIST;
+}
+
+void reset_subscriber_packet(subscriber_packet_t *packet)
+{
+    packet-&gt;start_packet = START_PACKET;
+    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = SUB_ACC_PER;
+    packet-&gt;segment_no = DEFAULT_VALUE;
+    packet-&gt;length = SUBSCRIBER_PAYLOAD_SIZE;
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match93-1.html#0" TARGET="1"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_19.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    packet-&gt;technology = DEFAULT_VALUE;
+    packet-&gt;src_sub_no = DEFAULT_VALUE;
+    packet-&gt;end_packet = END_PACKET;
+}
+
+void update_subscriber_packet(
+    subscriber_packet_t *packet, uint8_t client_id, SUBSCRIBER_PACKET_TYPE packet_type,
+    uint8_t segment_no, uint8_t technology, uint32_t src_sub_no)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;packet_type = packet_type;
+    // packet-&gt;segment_no = segment_no % PACKET_GROUP_SIZE;
+    packet-&gt;segment_no = segment_no;
+    packet-&gt;technology = technology;
+    packet-&gt;src_sub_no = src_sub_no;
+</FONT>}
+
+void print_verification_database(verification_database_t verification_database[], uint8_t db_size)
+{
+    char phone[PHONE_NUMBER_SIZE + 1]; // +1 for '\0'
+    printf("Verification Database:\nSubscriber Number\tTechnology\tPaid\n");
+    for (int i = 0; i &lt; db_size; i++)
+    {
+        memset(phone, DEFAULT_VALUE, PHONE_NUMBER_SIZE + 1);
+        sprintf(phone, "%u", verification_database[i].src_sub_no);
+        printf(
+            "(%.3s) %.3s-%.4s\t\t%02u\t\t%i\n", phone, phone + 3, phone + 6,
+            verification_database[i].technology, verification_database[i].paid);
+    }
+}
+void print_subscriber_packet(subscriber_packet_t *subscriber_packet)
+{
+    char phone[PHONE_NUMBER_SIZE + 1]; // +1 for '\0'
+    memset(phone, DEFAULT_VALUE, PHONE_NUMBER_SIZE + 1);
+    sprintf(phone, "%u", subscriber_packet-&gt;src_sub_no);
+    printf("\nSubscriber Packet:\n");
+    printf(
+        "client_id=\t%hu\npacket_type=\t0x%04X\nsegment_no=\t%hu\ntechnology=\t%hu\nsrc_sub_no=\t(%.3s) %.3s-%.4s\n",
+        subscriber_packet-&gt;client_id,
+        (uint16_t)subscriber_packet-&gt;packet_type,
+        subscriber_packet-&gt;segment_no,
+        subscriber_packet-&gt;technology,
+        phone, phone + 3, phone + 6);
+}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

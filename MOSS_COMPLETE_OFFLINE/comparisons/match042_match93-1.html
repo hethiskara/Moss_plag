@@ -1,0 +1,90 @@
+<HTML>
+<HEAD>
+<TITLE>Alexander_Luo/P2/helper.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Larry_Shi/CSEN_233_-_Programming_Assignments_-_Larry_Shi/Assignment_2/protocol.c<p><PRE>
+/*
+Larry Shi
+07700019497
+*/
+#include "protocol.h"
+
+void set_data_packet(DATA_PACKET *packet, UINT8 client_id, UINT8 sequence_number, UINT8 length, char *payload)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;sequence_number = sequence_number;
+    packet-&gt;length = length;
+    memcpy(packet-&gt;payload, payload, length);
+}
+
+void set_ack_packet(ACK_PACKET *packet, UINT8 client_id, UINT8 sequence_number)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;sequence_number = sequence_number;
+}
+
+void set_reject_packet(REJECT_PACKET *packet, UINT8 client_id, REJECT_SUB_CODE sub_code, UINT8 sequence_number)
+{
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match93-0.html#0" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_19.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    packet-&gt;client_id = client_id;
+    packet-&gt;sub_code = sub_code;
+    packet-&gt;sequence_number = sequence_number;
+}
+
+void set_access_packet(ACCESS_PACKET *packet, UINT8 client_id, SUBSCRIBER_ACCESS_CODE access_code, UINT8 sequence_number,
+                       TECHNOLOGY_TYPE technology, UINT32 subscriber_number)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;access_code = access_code;
+    packet-&gt;sequence_number = sequence_number;
+    packet-&gt;technology = technology;
+    packet-&gt;subscriber_number = subscriber_number;
+</FONT>}
+
+void reset_data_packet(DATA_PACKET *packet)
+{
+    packet-&gt;start_of_packet = START_OF_PACKET;
+    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = DATA_PACKET_CODE;
+    packet-&gt;sequence_number = DEFAULT_VALUE;
+    packet-&gt;length = DEFAULT_VALUE;
+    memset(packet-&gt;payload, DEFAULT_VALUE, sizeof(packet-&gt;payload));
+    packet-&gt;end_of_packet = END_OF_PACKET;
+}
+
+void reset_ack_packet(ACK_PACKET *packet)
+{
+    packet-&gt;start_of_packet = START_OF_PACKET;
+    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = ACK_PACKET_CODE;
+    packet-&gt;sequence_number = DEFAULT_VALUE;
+    packet-&gt;end_of_packet = END_OF_PACKET;
+}
+
+void reset_reject_packet(REJECT_PACKET *packet)
+{
+    packet-&gt;start_of_packet = START_OF_PACKET;
+    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = REJECT_PACKET_CODE;
+    packet-&gt;sub_code = DEFAULT_VALUE;
+    packet-&gt;sequence_number = DEFAULT_VALUE;
+    packet-&gt;end_of_packet = END_OF_PACKET;
+}
+
+void reset_access_packet(ACCESS_PACKET *packet)
+{
+    packet-&gt;start_of_packet = START_OF_PACKET;
+    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;access_code = DEFAULT_VALUE;
+    packet-&gt;sequence_number = DEFAULT_VALUE;
+    packet-&gt;length = ACCESS_PAYLOAD_LENGTH;
+    packet-&gt;technology = DEFAULT_VALUE;
+    packet-&gt;subscriber_number = DEFAULT_VALUE;
+    packet-&gt;end_of_packet = END_OF_PACKET;
+}</PRE>
+</PRE>
+</BODY>
+</HTML>

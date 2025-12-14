@@ -1,0 +1,151 @@
+<HTML>
+<HEAD>
+<TITLE>Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/client.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Kaicheng_Luo/CSEN233-ProgrammingAssignment-KaichengLuo/Assignment2/client.c<p><PRE>
+// client.c (Assignment 2)
+// Kaicheng Luo 07700025177
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;arpa/inet.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/select.h&gt;
+#include &lt;sys/time.h&gt;
+#include "protocol.h"
+
+// Build an access permission request packet
+void build_request(ACCESS_PACKET *pkt, int seg,
+                   const char *tech, const char *subscriber)
+{
+    memset(pkt, 0, sizeof(*pkt));
+
+    pkt-&gt;startID  = START_ID;
+    pkt-&gt;clientID = CLIENT_ID;
+    pkt-&gt;type     = TYPE_ACC_PER;
+    pkt-&gt;segment  = (unsigned char)seg;
+    pkt-&gt;length   = (unsigned char)(strlen(tech) + strlen(subscriber));
+
+    strncpy(pkt-&gt;technology, tech, 2);
+    pkt-&gt;technology[2] = '\0';
+
+    strncpy(pkt-&gt;subscriber, subscriber, 15);
+    pkt-&gt;subscriber[15] = '\0';
+
+    pkt-&gt;endID = END_ID;
+}
+
+// Send request with a 3-second timer and up to 3 retries
+void send_with_timer(int sockfd, ACCESS_PACKET *req,
+                     struct sockaddr_in *serverAddr)
+{
+    socklen_t addrLen = sizeof(*serverAddr);
+    int retries = 0;
+
+    while (retries &lt; 3) {
+        printf("\n[Client] Sending request: seg=%d, tech=%s, sub=%s\n",
+               req-&gt;segment, req-&gt;technology, req-&gt;subscriber);
+
+        // Send request to server
+        sendto(sockfd, req, sizeof(*req), 0,
+               (struct sockaddr*)serverAddr, addrLen);
+
+        // Setup 3-second timeout using select()
+        fd_set readfds;
+        struct timeval tv;
+        FD_ZERO(&readfds);
+        FD_SET(sockfd, &readfds);
+        tv.tv_sec = 3;
+<A NAME="1"></A><FONT color = #00FF00><A HREF="match67-1.html#1" TARGET="1"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_1_5.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+        tv.tv_usec = 0;
+
+        int ready = select(sockfd + 1, &readfds, NULL, NULL, &tv);
+        if (ready == 0) {          // Timeout
+</FONT>            printf("[Client] Timeout! Retrying... (%d/3)\n", retries + 1);
+            retries++;
+            continue;
+        }
+
+        // Receive response packet
+        unsigned char buf[1024];
+        memset(buf, 0, sizeof(buf));
+
+        ssize_t n = recvfrom(sockfd, buf, sizeof(buf), 0,
+                             (struct sockaddr*)serverAddr, &addrLen);
+        if (n &lt;= 0) {
+            perror("recvfrom");
+            retries++;
+            continue;
+        }
+
+        // Interpret response based on header type
+        HEADER *hdr = (HEADER*)buf;
+        ACCESS_PACKET *resp = (ACCESS_PACKET*)buf;
+
+        if (hdr-&gt;type == TYPE_ACC_OK) {
+            printf("[Client] Access_OK: %s (%s)\n",
+                   resp-&gt;subscriber, resp-&gt;technology);
+            return;
+        } else if (hdr-&gt;type == TYPE_NOT_PAID) {
+            printf("[Client] Not_paid: %s (%s)\n",
+                   resp-&gt;subscriber, resp-&gt;technology);
+            return;
+        } else if (hdr-&gt;type == TYPE_NOT_EXIST) {
+            printf("[Client] Not_exist: %s (%s)\n",
+                   resp-&gt;subscriber, resp-&gt;technology);
+            return;
+        } else {
+            printf("[Client] Unknown response type: 0x%X\n", hdr-&gt;type);
+            retries++;
+        }
+    }
+
+    printf("[Client] Server does not respond\n");
+}
+
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match67-1.html#0" TARGET="1"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_8.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+int main() {
+    int sockfd;
+    struct sockaddr_in serverAddr;
+
+    // Create UDP socket
+    sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (sockfd &lt; 0) { perror("socket"); exit(1); }
+
+    // Configure server address (127.0.0.1:8080)
+    memset(&serverAddr, 0, sizeof(serverAddr));
+    serverAddr.sin_family = AF_INET;
+    serverAddr.sin_port   = htons(SERVER_PORT);
+    serverAddr.sin_addr.s_addr = inet_addr("127.0.0.1");
+</FONT>
+    printf("ASSIGNMENT2 CLIENT START\n");
+
+    ACCESS_PACKET req;
+
+    // 1. Paid = 1 → Access_OK
+    build_request(&req, 1, "04", "408-554-6805");
+    send_with_timer(sockfd, &req, &serverAddr);
+
+    // 2. Paid = 0 → Not_paid
+    build_request(&req, 2, "03", "408-666-8821");
+    send_with_timer(sockfd, &req, &serverAddr);
+
+    // 3. Number exists but tech mismatch → Not_exist
+    build_request(&req, 3, "04", "408-680-8821");
+    send_with_timer(sockfd, &req, &serverAddr);
+
+    // 4. Number does not exist → Not_exist
+    build_request(&req, 4, "05", "999-999-9999");
+    send_with_timer(sockfd, &req, &serverAddr);
+
+    close(sockfd);
+    return 0;
+}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

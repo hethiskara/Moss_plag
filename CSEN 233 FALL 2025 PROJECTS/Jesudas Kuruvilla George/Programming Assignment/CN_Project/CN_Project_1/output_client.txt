@@ -1,0 +1,13 @@
+=== PHASE 1: send 5 correct packets (1..5) ===
+ACK received for packet 1
+ACK received for packet 2
+ACK received for packet 3
+ACK received for packet 4
+ACK received for packet 5
+
+=== PHASE 2: send 5 packets (1..5) again ===
+ACK received for packet 1
+REJECT (LENGTH MISMATCH) for packet 2
+REJECT (END MISSING) for packet 3
+REJECT (DUPLICATE) for packet 1
+REJECT (OUT OF SEQUENCE) for packet 20

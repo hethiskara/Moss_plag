@@ -1,0 +1,29 @@
+<HTML>
+<HEAD>
+<TITLE>Ragha_Srilakshmi_Sumithra_Mounika_Yalamarthy/P1/packet.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Vishwas_Milap_Patel/Assignment-1-Submission/utils.c<p><PRE>
+#include "utils.h"
+#include &lt;string.h&gt;
+
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match222-0.html#0" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_53.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+void build_data_packet(data_packet *pkt, uint8_t client_id, uint16_t seg_no, char *msg) {
+    pkt-&gt;start_id = START_OF_PKT;
+    pkt-&gt;client_id = client_id;
+    pkt-&gt;type = DATA_PKT;
+    pkt-&gt;segment_no = seg_no;
+    pkt-&gt;length = strlen(msg);
+    strcpy(pkt-&gt;payload, msg);
+</FONT>    pkt-&gt;end_id = END_OF_PKT;
+}
+
+int get_payload_len(data_packet *pkt) {
+    return strlen(pkt-&gt;payload);
+}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

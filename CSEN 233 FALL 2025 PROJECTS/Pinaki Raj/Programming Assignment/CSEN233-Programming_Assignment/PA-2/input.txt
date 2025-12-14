@@ -1,0 +1,6 @@
+# Input file format: clientID,technology,subscriberNo
+# Test cases for UDP client
+1,4,4085546805
+2,3,4086668821
+3,2,1111111111
+4,5,4086808821

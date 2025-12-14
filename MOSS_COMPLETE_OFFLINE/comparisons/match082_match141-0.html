@@ -1,0 +1,182 @@
+<HTML>
+<HEAD>
+<TITLE>Ritvik_Nayak/CSEN233-ProgrammingAssignment-RitvikNayak/part2/server.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Ritvik_Nayak/CSEN233-ProgrammingAssignment-RitvikNayak/part2/server.c<p><PRE>
+#include "protocol.h"
+
+#include &lt;fcntl.h&gt;
+#include &lt;netdb.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;sys/socket.h&gt;
+#include &lt;sys/types.h&gt;
+#include &lt;unistd.h&gt;
+
+/* Return values: 0, fine; 1, not paid; 2: not found / incorrect technology */
+enum msg_type lookup(struct db_node *db, struct packet *packet, long sub_id) {
+  while (db != NULL) {
+    if (sub_id == db-&gt;entry.sub_no &&
+        packet-&gt;technology == db-&gt;entry.technology) {
+      if (db-&gt;entry.paid == true) {
+        return ACC_OK;
+      }
+      return NOT_PAID;
+    }
+    db = db-&gt;next;
+  }
+  return NOT_EXIST;
+}
+
+int main(void) {
+  struct addrinfo hints;
+  struct addrinfo *result, *rp;
+  int sfd, s;
+
+  struct sockaddr_storage peer_addr;
+  socklen_t peer_addr_size;
+
+  ssize_t nread;
+  uint8_t buf[BUF_SIZE];
+
+  memset(&hints, 0, sizeof(hints));
+  hints.ai_family = AF_UNSPEC;
+  hints.ai_socktype = SOCK_DGRAM;
+  hints.ai_flags = AI_PASSIVE;
+  hints.ai_protocol = IPPROTO_UDP;
+  hints.ai_canonname = NULL;
+  hints.ai_addr = NULL;
+  hints.ai_next = NULL;
+
+  s = getaddrinfo(NULL, PORT, &hints, &result);
+  if (s != 0) {
+    fprintf(stderr, "getaddrinfo: %s\n", gai_strerror(s));
+    exit(EXIT_FAILURE);
+  }
+
+  for (rp = result; rp != NULL; rp = rp-&gt;ai_next) {
+    sfd = socket(rp-&gt;ai_family, rp-&gt;ai_socktype, rp-&gt;ai_protocol);
+
+    s = 1;
+    setsockopt(sfd, SOL_SOCKET, SO_REUSEADDR, &s, sizeof(s));
+    if (sfd == -1) {
+      continue;
+    }
+
+    if (bind(sfd, rp-&gt;ai_addr, rp-&gt;ai_addrlen) == 0) {
+      break;
+    }
+
+    close(sfd);
+  }
+  freeaddrinfo(result);
+
+  if (rp == NULL) {
+    fprintf(stderr, "Could not bind \n");
+    exit(EXIT_FAILURE);
+  }
+
+  /* Populate the database */
+  struct db_node *db = NULL;
+
+  char *tmp = NULL;
+  FILE *dbfile = fopen(DB_FILE, "r");
+
+  if (dbfile == NULL) {
+    fprintf(stderr, "Could not open database\n");
+    exit(EXIT_FAILURE);
+  }
+
+  size_t tmp_s;
+
+  /* Database is in [123-456-7890 0X X] format */
+  while (getline(&tmp, &tmp_s, dbfile) &gt; 16) {
+    struct db_node *dbent = malloc(sizeof(struct db_node));
+    char *line = tmp;
+
+    /* Remove dashes, assuming format is actually correct */
+    for (int i = 3; i &lt; 6; i++) {
+      line[i] = line[i + 1];
+    }
+    for (int i = 6; i &lt; 10; i++) {
+      line[i] = line[i + 2];
+    }
+    line[10] = '\0';
+
+    dbent-&gt;entry.sub_no = atol(line);
+
+    line = &tmp[13];
+    line[2] = '\0';
+    dbent-&gt;entry.technology = atoi(line);
+
+    line = &tmp[16];
+    dbent-&gt;entry.paid = (*line == '0') ? false : true;
+
+    dbent-&gt;next = db;
+    db = dbent;
+
+    free(tmp);
+    tmp = NULL;
+  }
+
+  struct packet req;
+  struct packet res;
+  enum msg_type status;
+
+  while (1) {
+    peer_addr_size = sizeof(peer_addr);
+    nread = recvfrom(sfd, buf, BUF_SIZE, 0, (struct sockaddr *)&peer_addr,
+                     &peer_addr_size);
+    if (nread != 15) {
+      /* The packet should be exactly 15 bytes. This also catches a failed read
+       */
+      continue;
+    }
+
+    /* If -1 is returned, the packet is malformed. Don't bother with it */
+    if (unpack_msg(buf, &req) == -1) {
+      fprintf(stderr, "Bad packet\n");
+      continue;
+    }
+
+    /* Convert the array of 5 uint8_t to an int */
+    long sub_no = 0;
+
+    for (int i = 0; i &lt; 4; i++) {
+      sub_no += req.sub_no[i];
+      sub_no &lt;&lt;= 8;
+    }
+    sub_no += req.sub_no[4];
+
+    status = lookup(db, &req, sub_no);
+
+    /* set up response */
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match141-1.html#0" TARGET="1"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_8.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    res.client_id = req.client_id;
+    res.segment = req.segment;
+    res.technology = req.technology;
+
+    for (int i = 0; i &lt; 5; i++) {
+      res.sub_no[i] = req.sub_no[i];
+    }
+
+    res.msg_type = status;
+    res.length = 0x06;
+</FONT>
+    pack_msg(buf, &res);
+
+    if (sendto(sfd, buf, BUF_SIZE, 0, (struct sockaddr *)&peer_addr,
+               peer_addr_size) != BUF_SIZE) {
+      fprintf(stderr, "Error sending response\n");
+    }
+  }
+}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

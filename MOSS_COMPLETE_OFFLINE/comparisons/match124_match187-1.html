@@ -1,0 +1,128 @@
+<HTML>
+<HEAD>
+<TITLE>John_Luke_Giannini/Computer_Networks/Part_2/client2.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Yitang_Li/CSEN233/client2.c<p><PRE>
+#include "include/protocol.h"
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;arpa/inet.h&gt;
+#include &lt;sys/socket.h&gt;
+#include &lt;sys/types.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;sys/time.h&gt;
+
+int main(int argc, char *argv[]) {
+    if (argc &lt; 6) {
+        fprintf(stderr, "Usage: %s &lt;server_ip&gt; &lt;port&gt; &lt;client_id&gt; &lt;technology&gt; &lt;subscriber_no&gt;\n", argv[0]);
+        return EXIT_FAILURE;
+    }
+    const char *server_ip = argv[1];
+    int port = atoi(argv[2]);
+    uint8_t client_id = (uint8_t)atoi(argv[3]);
+    uint8_t technology = (uint8_t)strtol(argv[4], NULL, 10);
+    
+    // 解析 subscriber_no，去除非数字字符
+    char *sub_str = argv[5];
+    char digits[32];
+    int di = 0;
+    for (int i = 0; sub_str[i] && di &lt; (int)sizeof(digits)-1; i++) {
+        if (isdigit((unsigned char)sub_str[i])) {
+            digits[di++] = sub_str[i];
+        }
+    }
+    digits[di] = '\0';
+    unsigned long long sub_num = strtoull(digits, NULL, 10);
+    uint8_t sub_bytes[5] = {0};
+    for (int i = 4; i &gt;= 0; i--) {
+        sub_bytes[i] = sub_num & 0xFF;
+        sub_num &gt;&gt;= 8;
+    }
+
+    // 创建 UDP 套接字
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match187-0.html#0" TARGET="0"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_8.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    int sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (sockfd &lt; 0) {
+        perror("socket");
+        return EXIT_FAILURE;
+    }
+    
+    struct sockaddr_in serv_addr;
+    memset(&serv_addr, 0, sizeof(serv_addr));
+    serv_addr.sin_family = AF_INET;
+    serv_addr.sin_port = htons(port);
+</FONT>    inet_pton(AF_INET, server_ip, &serv_addr.sin_addr);
+
+    // 设置接收超时
+    struct timeval tv = {3, 0};
+    setsockopt(sockfd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+
+    // 构造访问权限请求包
+    access_request_packet_t req;
+    req.start_id = htons(SOP);
+    req.client_id = client_id;
+    req.type = htons(TYPE_ACCESS_PERMISSION);
+    req.segment_no = 1;
+    req.length = 6; // technology(1) + subscriber_no(5)
+    req.technology = technology;
+    memcpy(req.source_subscriber_no, sub_bytes, 5);
+    req.end_id = htons(EOP);
+
+    // 发送并重传机制
+    int retries = 0;
+    uint8_t buf[512];
+    struct sockaddr_in from;
+    socklen_t from_len = sizeof(from);
+    while (retries &lt; 3) {
+        sendto(sockfd, &req, sizeof(req), 0, (struct sockaddr *)&serv_addr, sizeof(serv_addr));
+        printf("Sent access request, attempt %d\n", retries+1);
+        ssize_t n = recvfrom(sockfd, buf, sizeof(buf), 0, (struct sockaddr *)&from, &from_len);
+        if (n &lt; 0) {
+            if (errno == EAGAIN || errno == EWOULDBLOCK) {
+                printf("Timeout, retrying...\n");
+                retries++;
+                continue;
+            } else {
+                perror("recvfrom");
+                close(sockfd);
+                return EXIT_FAILURE;
+            }
+        }
+        break;
+    }
+    if (retries == 3) {
+        fprintf(stderr, "No response from server, exiting.\n");
+        close(sockfd);
+        return EXIT_FAILURE;
+    }
+
+    // 解析服务器响应
+    uint16_t resp_type = ntohs(*(uint16_t *)(buf + 3));
+    switch (resp_type) {
+        case TYPE_NOT_PAID:
+            printf("Subscriber has not paid.\n");
+            break;
+        case TYPE_NOT_EXIST:
+            printf("Subscriber does not exist.\n");
+            break;
+        case TYPE_ACCESS_OK:
+            printf("Subscriber permitted to access the network.\n");
+            break;
+        default:
+            printf("Received unknown response type: 0x%X\n", resp_type);
+            break;
+    }
+
+    close(sockfd);
+    return EXIT_SUCCESS;
+}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

@@ -1,0 +1,14 @@
+// Input file format: segment_no,message
+// Valid cases (first 5 entries) - these will be processed correctly
+0,Hello Server,12
+1,Data Packet Two,15
+2,Third Valid Message,19
+3,Fourth Communication,20
+4,Fifth Communication,19
+
+// Error simulation cases (next 5 entries)
+5,Last Valid Packet,17
+5,Duplicate Message,17
+6,Length Mismatch Data,21
+7,Missing End ID Test,19
+88,Out Of Sequence Msg,19

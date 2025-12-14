@@ -1,0 +1,124 @@
+<HTML>
+<HEAD>
+<TITLE>Alexander_Luo/p1/helper.c</TITLE>
+</HEAD>
+<BODY BGCOLOR=white>
+<HR>
+Alexander_Luo/p1/helper.c<p><PRE>
+#include "helper.h"
+
+void error(const char *msg)
+{
+    perror(msg);
+    exit(EXIT_FAILURE);
+}
+
+uint16_t check_client_segment(bool *seq_active,
+                              uint8_t *last_seg_no,
+                              data_packet_t *curr_pkt,
+                              data_packet_t *prev_pkt)
+{
+    /* duplicate check (same segment as previous in this group) */
+    if (*seq_active && curr_pkt-&gt;segment_no == prev_pkt-&gt;segment_no)
+    {
+        printf("ERROR: Duplicate packet received!\n");
+        return REJECT_DUPLICATE_PACKET;
+    }
+
+    /* sequence ordering checks */
+    if (*seq_active && curr_pkt-&gt;segment_no != prev_pkt-&gt;segment_no)
+    {
+        if (curr_pkt-&gt;segment_no != (*last_seg_no + 1))
+        {
+            printf("ERROR: Out of order packet!\n");
+            return REJECT_OUT_OF_SEQUENCE;
+        }
+    }
+    else
+    {
+        if (curr_pkt-&gt;segment_no != 0)
+        {
+            printf("ERROR: Out of order packet!\n");
+            return REJECT_OUT_OF_SEQUENCE;
+        }
+    }
+
+    /* length mismatch */
+    if (strlen(curr_pkt-&gt;payload) != curr_pkt-&gt;length)
+    {
+        printf("ERROR: Length Mismatch!\n");
+        return REJECT_LENGTH_MISMATCH;
+    }
+
+    /* end-of-packet marker check */
+    if (curr_pkt-&gt;end_packet != END_PACKET)
+    {
+        printf("ERROR: End of Packet Missing!\n");
+        return REJECT_END_OF_PACKET_MISSING;
+    }
+
+    return PACKET_OK;
+}
+
+void reset_data_packet(data_packet_t *packet)
+{
+    packet-&gt;start_packet = START_PACKET;
+<A NAME="3"></A><FONT color = #00FFFF><A HREF="match25-1.html#3" TARGET="1"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_3_8.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = PACKET_DATA;
+    packet-&gt;segment_no = DEFAULT_VALUE;
+    packet-&gt;length = DEFAULT_VALUE;
+    memset(packet-&gt;payload, DEFAULT_VALUE, sizeof(PACKET_DATA_PAYLOAD_SIZE));
+</FONT>    packet-&gt;end_packet = END_PACKET;
+}
+void reset_ack_packet(ack_packet_t *packet)
+{
+<A NAME="1"></A><FONT color = #00FF00><A HREF="match25-1.html#1" TARGET="1"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_1_9.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    packet-&gt;start_packet = START_PACKET;
+    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = PACKET_ACK;
+    packet-&gt;received_segment_no = DEFAULT_VALUE;
+    packet-&gt;end_packet = END_PACKET;
+}
+void reset_reject_packet(reject_packet_t *packet)
+{
+    packet-&gt;start_packet = START_PACKET;
+</FONT>    packet-&gt;client_id = DEFAULT_VALUE;
+    packet-&gt;packet_type = PACKET_REJECT;
+    packet-&gt;sub_code = DEFAULT_VALUE;
+    packet-&gt;received_segment_no = DEFAULT_VALUE;
+    packet-&gt;end_packet = END_PACKET;
+}
+
+<A NAME="2"></A><FONT color = #0000FF><A HREF="match25-1.html#2" TARGET="1"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_2_9.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+void update_data_packet(data_packet_t *packet, uint8_t client_id, uint8_t segment_no, uint8_t length, char *payload)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;segment_no = segment_no;
+    packet-&gt;length = length;
+</FONT>#ifdef DEBUGGING
+    printf("DATA LENGTH: %d\n", length);
+#endif
+    memset(packet-&gt;payload, DEFAULT_VALUE, PACKET_DATA_PAYLOAD_SIZE);
+<A NAME="0"></A><FONT color = #FF0000><A HREF="match25-1.html#0" TARGET="1"><IMG SRC="http://moss.stanford.edu/bitmaps/tm_0_16.gif" ALT="other" BORDER="0" ALIGN=left></A>
+
+    memcpy(packet-&gt;payload, payload, length);
+}
+void update_ack_packet(ack_packet_t *packet, uint8_t client_id, uint8_t received_segment_no)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;received_segment_no = received_segment_no;
+}
+void update_reject_packet(reject_packet_t *packet, uint8_t client_id, REJECT_SUB_CODE sub_code, uint8_t received_segment_no)
+{
+    packet-&gt;client_id = client_id;
+    packet-&gt;sub_code = sub_code;
+    packet-&gt;received_segment_no = received_segment_no;
+</FONT>}
+</PRE>
+</PRE>
+</BODY>
+</HTML>

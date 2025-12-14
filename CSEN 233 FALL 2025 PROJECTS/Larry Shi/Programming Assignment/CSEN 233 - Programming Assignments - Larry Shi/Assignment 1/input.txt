@@ -1,0 +1,39 @@
+1
+0
+test
+1
+1
+test 1
+1
+2
+test 2
+1
+3
+test 3
+1
+4
+test 4
+113
+5
+error test no error
+113
+5
+Case 4: Received packet has a duplicate sequence number.
+113
+12
+Case 1: Received packet is out of sequence.
+113
+6
+Case 2: Received packet has a length mismatch.
+113
+6
+Case 3: Received packet has a missing end of packet identifier.
+115
+261
+test max sequence
+114
+114
+timeout test
+114
+114
+test after timeout
